@@ -23,6 +23,7 @@ import PlaceNowVisibility, { type NowFormValues, EMPTY_NOW_FORM } from "@/compon
 import PlaceMedia from "@/components/places/PlaceMedia";
 import PlaceTranslations from "@/components/places/PlaceTranslations";
 import PlaceOpeningHours from "@/components/places/PlaceOpeningHours";
+import { initialCategoryPair } from "@/lib/utils/primary-category";
 import {
   type OpeningDay,
   rowsToWeek,
@@ -57,6 +58,21 @@ function normalizeUrl(value: string): string {
 }
 
 // Status options are built inside the component to access translations
+
+/**
+ * The place's real status for the status dropdown. The form used to start
+ * every place as "published", so saving a draft published it. "review" is
+ * not offered by the form and stays a draft; an unknown value (an older API
+ * without status) keeps the old behaviour.
+ */
+function editableStatus(status: string | undefined): PlaceFormValues["status"] {
+  if (status === "draft" || status === "review") return "draft";
+  if (status === "archived") return "archived";
+  return "published";
+}
+
+/** Same limit as the API (admin-places.dto.ts). */
+const SHORT_DESCRIPTION_MAX = 600;
 
 interface CategoryOption {
   slug: string;
@@ -113,9 +129,8 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
       email:            place.email             ?? "",
       bookingUrl:       place.bookingUrl        ?? "",
       placeType:        place.placeType ?? "restaurant",
-      categorySlug:     place.categories[0]?.slug    ?? "",
-      subcategorySlug:  place.subcategories[0]?.slug ?? "",
-      status:           "published",
+      ...initialCategoryPair(place.categories, place.subcategories, categories),
+      status:           editableStatus(place.status),
       featured:         false,
       editorsPick:      false,
       reservationRelevant: place.reservationRelevant ?? false,
@@ -233,6 +248,13 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
 
     // 1. Validate (against the normalized website)
     const validationErrors = validatePlaceForm({ ...form, website: websiteNormalized }, isEditing);
+    // The API refuses a longer short description; say so here, in Portuguese,
+    // instead of letting the save fail with the API's English message.
+    if (form.shortDescription.length > SHORT_DESCRIPTION_MAX) {
+      validationErrors.shortDescription = pf.shortDescTooLong
+        .replace("{{count}}", String(form.shortDescription.length))
+        .replace("{{max}}", String(SHORT_DESCRIPTION_MAX));
+    }
     setErrors(validationErrors);
 
     if (!isFormValid(validationErrors)) {
@@ -240,6 +262,14 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
       document.getElementById(firstErrorKey)?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+
+    const initialPair = isEditing
+      ? initialCategoryPair(place.categories, place.subcategories, categories)
+      : null;
+    const categoryChanged =
+      !initialPair ||
+      initialPair.categorySlug !== form.categorySlug ||
+      initialPair.subcategorySlug !== form.subcategorySlug;
 
     const hoursChanged = isEditing
       ? !weeksEqual(rowsToWeek(place.openingHours), hours)
@@ -283,8 +313,11 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
         email:            clearable(form.email),
         bookingUrl:       clearable(form.bookingUrl),
         placeType:        form.placeType || undefined,
-        categorySlug:     form.categorySlug,
-        subcategorySlug:  form.subcategorySlug  || undefined,
+        // On edit the category pair is sent only when the editor changed it,
+        // so saving the text of a place never rewrites its categories.
+        ...(categoryChanged
+          ? { categorySlug: form.categorySlug, subcategorySlug: form.subcategorySlug || undefined }
+          : {}),
         status:           form.status,
         featured:         form.featured,
         // Booking fields
@@ -495,10 +528,11 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
           <InputField
             id="shortDescription"
             label={pf.shortDescription}
-            hint={pf.shortDescHint}
+            hint={`${pf.shortDescHint} ${form.shortDescription.length}/${SHORT_DESCRIPTION_MAX}`}
             value={form.shortDescription}
             onChange={(v) => setField("shortDescription", v)}
             placeholder={pf.phShortDesc}
+            error={errors.shortDescription}
           />
           <InputField
             id="fullDescription"

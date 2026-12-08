@@ -248,13 +248,20 @@ export interface CategoryRow {
 }
 
 export async function getPlaceCategories(placeId: string, locale: string): Promise<CategoryRow[]> {
+  // Primary first, then sort_order: the dashboard editor takes the first
+  // category and the first subcategory as the place's primary pair. Without an
+  // ORDER BY the order was whatever the plan produced, so the editor could
+  // pick a secondary category and every save of that place failed.
   const { rows } = await db.query<CategoryRow>(
     `
+    SELECT id, slug, name, type FROM (
     SELECT
       c.id,
       c.slug,
       COALESCE(NULLIF(ct.name,''), NULLIF(ct_lang.name,''), NULLIF(ct_fb.name,''), c.slug) AS name,
-      'category'                                           AS type
+      'category'                                           AS type,
+      pc.is_primary,
+      pc.sort_order
     FROM place_categories pc
     JOIN categories c ON c.id = pc.category_id
     LEFT JOIN category_translations ct
@@ -271,7 +278,9 @@ export async function getPlaceCategories(placeId: string, locale: string): Promi
       s.id,
       s.slug,
       COALESCE(NULLIF(st.name,''), NULLIF(st_lang.name,''), NULLIF(st_fb.name,''), s.slug) AS name,
-      'subcategory'                                        AS type
+      'subcategory'                                        AS type,
+      pc.is_primary,
+      pc.sort_order
     FROM place_categories pc
     JOIN subcategories s ON s.id = pc.subcategory_id
     LEFT JOIN subcategory_translations st
@@ -282,6 +291,8 @@ export async function getPlaceCategories(placeId: string, locale: string): Promi
            ON st_fb.subcategory_id = s.id AND st_fb.locale = 'pt'
     WHERE pc.place_id = $1
       AND pc.subcategory_id IS NOT NULL
+    ) x
+    ORDER BY x.type, x.is_primary DESC, x.sort_order, x.slug
     `,
     [placeId, locale],
   )

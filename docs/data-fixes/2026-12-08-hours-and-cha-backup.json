@@ -1,0 +1,1786 @@
+{
+  "openingHours": [
+    {
+      "id": "4c600dd1-07ad-dfa8-3e83-6b4cf8d4ae18",
+      "place_id": "09bc6d9a-e6e7-ede5-9655-1857b55e6fa7",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "140f0c45-d7ba-b964-414a-33a7f8439d08",
+      "place_id": "09bc6d9a-e6e7-ede5-9655-1857b55e6fa7",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "90ee0f93-61e5-b80d-dbb2-984701765396",
+      "place_id": "09bc6d9a-e6e7-ede5-9655-1857b55e6fa7",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "a694f113-5cbc-7a65-8e1e-f98582ad2571",
+      "place_id": "09bc6d9a-e6e7-ede5-9655-1857b55e6fa7",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "a9e01101-3300-9215-2e9b-2a03da155a6d",
+      "place_id": "09bc6d9a-e6e7-ede5-9655-1857b55e6fa7",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "1e7474b4-d917-9cb3-2c8e-16c6cd8e573d",
+      "place_id": "09bc6d9a-e6e7-ede5-9655-1857b55e6fa7",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "673f6c25-accb-5f08-9f9c-454ebe569f4c",
+      "place_id": "09bc6d9a-e6e7-ede5-9655-1857b55e6fa7",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "62f48d62-0d1c-405e-7634-1510b4fc4d5e",
+      "place_id": "0c5bf12b-03f0-406e-5679-ce7d0723bff8",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "69f1e3e5-c4b5-3003-0488-10ce15baf193",
+      "place_id": "0c5bf12b-03f0-406e-5679-ce7d0723bff8",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "23983f3a-0af1-6885-09a7-e16319825f2f",
+      "place_id": "0c5bf12b-03f0-406e-5679-ce7d0723bff8",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "9eefef88-4bea-3d3d-4622-8a742c9153d1",
+      "place_id": "0c5bf12b-03f0-406e-5679-ce7d0723bff8",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "f1accf58-941e-7ab7-71e1-61fbdfcfa78f",
+      "place_id": "0c5bf12b-03f0-406e-5679-ce7d0723bff8",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "40d39757-3a0e-6f0b-10a6-8b69de9b478b",
+      "place_id": "0c5bf12b-03f0-406e-5679-ce7d0723bff8",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "01f34567-d819-cb2a-ff9d-3f1a6f16ef5a",
+      "place_id": "0c5bf12b-03f0-406e-5679-ce7d0723bff8",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "e87bf9dc-63c1-d68b-6b86-15e525494ae5",
+      "place_id": "189c7484-0ae0-51b9-3acc-4b99929bb080",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "2c8e147a-b96f-2df8-3983-268aa4353351",
+      "place_id": "189c7484-0ae0-51b9-3acc-4b99929bb080",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "5f50fd05-ac15-fea1-6e32-6093c1b29f31",
+      "place_id": "189c7484-0ae0-51b9-3acc-4b99929bb080",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "2d69cdbc-92c0-f1e2-066f-ebdd39e638e8",
+      "place_id": "189c7484-0ae0-51b9-3acc-4b99929bb080",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "9dc6cf7c-8f62-bc5f-f4d5-4ffcc4e1a1b6",
+      "place_id": "189c7484-0ae0-51b9-3acc-4b99929bb080",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "2209de37-f243-b474-8949-b983b6c8e6e1",
+      "place_id": "189c7484-0ae0-51b9-3acc-4b99929bb080",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "e1fccdca-2a6e-301a-4b29-375c646b0269",
+      "place_id": "189c7484-0ae0-51b9-3acc-4b99929bb080",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "a5b3ea5f-1790-2b50-0403-ad7b411b9cc9",
+      "place_id": "3659acd9-3df7-fc4a-95d2-d911e08586fa",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.064Z"
+    },
+    {
+      "id": "5eb73646-c82a-26f2-bb68-654a6ebdd2cf",
+      "place_id": "387ffb06-6676-119a-3747-820e9ee747eb",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.059Z"
+    },
+    {
+      "id": "49862665-710f-9597-b7aa-3ccb6766be33",
+      "place_id": "387ffb06-6676-119a-3747-820e9ee747eb",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.059Z"
+    },
+    {
+      "id": "63e94bbe-5642-183f-5c4b-047c7e90b396",
+      "place_id": "387ffb06-6676-119a-3747-820e9ee747eb",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.059Z"
+    },
+    {
+      "id": "5735a2a7-f23b-187b-6c3b-bdb32bd9d93f",
+      "place_id": "387ffb06-6676-119a-3747-820e9ee747eb",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.059Z"
+    },
+    {
+      "id": "cfce1e87-08f7-32e0-c3f4-40422ece34d2",
+      "place_id": "387ffb06-6676-119a-3747-820e9ee747eb",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.059Z"
+    },
+    {
+      "id": "ef6603a5-7b6e-5cf5-c95b-f19316d98bbd",
+      "place_id": "3946e292-da1e-7a61-a960-83d59267b4bd",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "e4970733-04ea-b944-5d51-beb8b98545d6",
+      "place_id": "3946e292-da1e-7a61-a960-83d59267b4bd",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "4c70a8dc-a14e-3254-c93f-03d10070be84",
+      "place_id": "3946e292-da1e-7a61-a960-83d59267b4bd",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "bc22d26d-0723-9569-00af-846e823824d1",
+      "place_id": "3946e292-da1e-7a61-a960-83d59267b4bd",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "b22a8e95-8cee-fc15-7e52-90a0bdee9656",
+      "place_id": "3946e292-da1e-7a61-a960-83d59267b4bd",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "d9f6d4d7-dfa6-c7a8-b99b-3340d302e4bd",
+      "place_id": "3946e292-da1e-7a61-a960-83d59267b4bd",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "fd709210-befa-dce3-34f7-9ea115604fe2",
+      "place_id": "3946e292-da1e-7a61-a960-83d59267b4bd",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "f498e5b2-1015-ccb2-26ac-2b3acd8febae",
+      "place_id": "3b18bbbc-6c4a-0ed0-ac4c-67f5fef55c7f",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "e62d377e-326f-bf84-cccb-58a32d837969",
+      "place_id": "3b18bbbc-6c4a-0ed0-ac4c-67f5fef55c7f",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "a8c9d62b-0cb9-ebfa-10ce-eb19f44fcdac",
+      "place_id": "3b18bbbc-6c4a-0ed0-ac4c-67f5fef55c7f",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "38d077d8-ebae-ac35-73dd-e036137f52f5",
+      "place_id": "3b18bbbc-6c4a-0ed0-ac4c-67f5fef55c7f",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "042ed5be-f9b7-393e-e6e5-7be7e65ad78b",
+      "place_id": "3b18bbbc-6c4a-0ed0-ac4c-67f5fef55c7f",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "76e0bd5e-b029-733a-e62e-b00bb4d36b2a",
+      "place_id": "3b18bbbc-6c4a-0ed0-ac4c-67f5fef55c7f",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "b0e1511b-1885-0c2d-783f-0e6a82fcd3c0",
+      "place_id": "3b18bbbc-6c4a-0ed0-ac4c-67f5fef55c7f",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "3043f38a-0373-e773-873e-0bc465220a35",
+      "place_id": "47aa7560-2bc8-39b3-1a2c-e7efb123ece5",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "a0ba4b34-1965-00e7-4fb0-b7d2bb597ddb",
+      "place_id": "47aa7560-2bc8-39b3-1a2c-e7efb123ece5",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "ac52a8fe-a5f7-e757-e546-bec157999386",
+      "place_id": "4fc0d83b-da0c-3940-8e31-c5d15252b01b",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "6f9f25c6-df46-7f57-e67d-a29d00ada51c",
+      "place_id": "4fc0d83b-da0c-3940-8e31-c5d15252b01b",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "b5ce87af-a801-12c8-67a3-0a2ac1f52965",
+      "place_id": "4fc0d83b-da0c-3940-8e31-c5d15252b01b",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "bab371b4-5975-af0a-4b93-686e009cfaa7",
+      "place_id": "4fc0d83b-da0c-3940-8e31-c5d15252b01b",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "7c00de8c-2880-f645-c73f-8ecf9c618a4a",
+      "place_id": "4fc0d83b-da0c-3940-8e31-c5d15252b01b",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "b62693cd-84a3-7851-9bbb-ddd70c8c96a0",
+      "place_id": "4fc0d83b-da0c-3940-8e31-c5d15252b01b",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "2d8c8258-aa3d-3f81-0ee5-edc71ce5f33f",
+      "place_id": "4fc0d83b-da0c-3940-8e31-c5d15252b01b",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "88dae4da-a521-5efc-14bb-bc82b31253ce",
+      "place_id": "61570384-e032-6b76-6d2d-c7befd7bfef0",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "d4a4937f-b450-da2d-3bf6-d42f729b2179",
+      "place_id": "61570384-e032-6b76-6d2d-c7befd7bfef0",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "8a4472ee-ab85-d752-4e57-34a1abb62d31",
+      "place_id": "61570384-e032-6b76-6d2d-c7befd7bfef0",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "8b32dc64-aac6-91d1-aad0-622aa0fb6cce",
+      "place_id": "61570384-e032-6b76-6d2d-c7befd7bfef0",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "5b30f0f8-b95d-15f2-1d31-6e112d938504",
+      "place_id": "61570384-e032-6b76-6d2d-c7befd7bfef0",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "ff8b4750-cae7-49f7-7b95-d28dea73ea2d",
+      "place_id": "61570384-e032-6b76-6d2d-c7befd7bfef0",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "64e72ea8-1a25-e286-8f18-4af42cf717ea",
+      "place_id": "61570384-e032-6b76-6d2d-c7befd7bfef0",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "98b32bf8-205e-83fd-ddca-b679c78525bf",
+      "place_id": "64af36a8-0ee2-2ad2-1d02-364d6a6589c7",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "4a229aeb-62fa-cfbd-5225-ac6b78d94ccf",
+      "place_id": "64af36a8-0ee2-2ad2-1d02-364d6a6589c7",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "b52da5a2-b7b3-9373-84d3-842eb58ac8fd",
+      "place_id": "64af36a8-0ee2-2ad2-1d02-364d6a6589c7",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "748e2e89-b577-1d62-a165-e4a540be68e0",
+      "place_id": "64af36a8-0ee2-2ad2-1d02-364d6a6589c7",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "bfd1fe72-c10b-59ac-2016-d7643f89f363",
+      "place_id": "64af36a8-0ee2-2ad2-1d02-364d6a6589c7",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.051Z"
+    },
+    {
+      "id": "f37b8e0a-364d-4682-aa52-247cd670b65f",
+      "place_id": "6f062374-db43-3734-de8d-7074ff7774e7",
+      "day_of_week": 0,
+      "opens_at": "00:00:00",
+      "closes_at": "23:59:00",
+      "is_closed": false,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:16.297Z"
+    },
+    {
+      "id": "7454c291-5a0c-4fc9-86f0-6f0294923835",
+      "place_id": "6f062374-db43-3734-de8d-7074ff7774e7",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:16.349Z"
+    },
+    {
+      "id": "2a5f1bac-6883-48c5-b033-335961f5ae4d",
+      "place_id": "6f062374-db43-3734-de8d-7074ff7774e7",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:16.486Z"
+    },
+    {
+      "id": "cf2d36ce-9e27-4da7-89d4-4912122d5713",
+      "place_id": "6f062374-db43-3734-de8d-7074ff7774e7",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:16.537Z"
+    },
+    {
+      "id": "0b137bb1-d018-4234-bfd3-70b3cb822523",
+      "place_id": "6f062374-db43-3734-de8d-7074ff7774e7",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:16.589Z"
+    },
+    {
+      "id": "b15a559f-0c57-4c60-8a48-f61577764b6d",
+      "place_id": "6f062374-db43-3734-de8d-7074ff7774e7",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:16.641Z"
+    },
+    {
+      "id": "f6df9291-2f60-4963-a415-18dd41a59c30",
+      "place_id": "6f062374-db43-3734-de8d-7074ff7774e7",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:16.693Z"
+    },
+    {
+      "id": "4cd91981-3f0d-46cf-ac3d-71e814be3aa8",
+      "place_id": "75902c37-9cca-d7bd-1b28-5cd6e4554e22",
+      "day_of_week": 0,
+      "opens_at": "00:00:00",
+      "closes_at": "23:59:00",
+      "is_closed": false,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:37.100Z"
+    },
+    {
+      "id": "db6bd59e-20db-4137-ba3c-638fe57e8c28",
+      "place_id": "75902c37-9cca-d7bd-1b28-5cd6e4554e22",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:37.148Z"
+    },
+    {
+      "id": "1f275f12-f406-43dc-bba0-49b6abf3a235",
+      "place_id": "75902c37-9cca-d7bd-1b28-5cd6e4554e22",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:37.197Z"
+    },
+    {
+      "id": "cc7f6264-f00f-440d-85b9-e1afe6773247",
+      "place_id": "75902c37-9cca-d7bd-1b28-5cd6e4554e22",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:37.246Z"
+    },
+    {
+      "id": "f4d68187-1e02-4e6d-aade-2a9d4dd645bd",
+      "place_id": "75902c37-9cca-d7bd-1b28-5cd6e4554e22",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:37.513Z"
+    },
+    {
+      "id": "ca6ff301-652d-4d69-81c8-a77abad85515",
+      "place_id": "75902c37-9cca-d7bd-1b28-5cd6e4554e22",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:37.562Z"
+    },
+    {
+      "id": "139f1532-670f-4184-89c4-63c7ef93eb72",
+      "place_id": "75902c37-9cca-d7bd-1b28-5cd6e4554e22",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:37.609Z"
+    },
+    {
+      "id": "06d8ec6b-3d9f-4371-8d31-65d2fecbdc6e",
+      "place_id": "7cfb6ae9-f049-1303-b70c-4609ae73d4f9",
+      "day_of_week": 0,
+      "opens_at": "00:00:00",
+      "closes_at": "23:59:00",
+      "is_closed": false,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:07.080Z"
+    },
+    {
+      "id": "4aa09e74-93ab-4d19-979f-8960c218fdef",
+      "place_id": "7cfb6ae9-f049-1303-b70c-4609ae73d4f9",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:07.128Z"
+    },
+    {
+      "id": "508a359d-315e-436a-aa39-1198a9655c5a",
+      "place_id": "7cfb6ae9-f049-1303-b70c-4609ae73d4f9",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:07.179Z"
+    },
+    {
+      "id": "5e69c2c0-d8b3-4df0-8f77-b203ab2b498d",
+      "place_id": "7cfb6ae9-f049-1303-b70c-4609ae73d4f9",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:07.279Z"
+    },
+    {
+      "id": "0a725cb2-0303-446c-9dde-8ffc82f2fdeb",
+      "place_id": "7cfb6ae9-f049-1303-b70c-4609ae73d4f9",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:07.330Z"
+    },
+    {
+      "id": "7ed30127-baa4-4aee-a9cc-88b70e8b639f",
+      "place_id": "7cfb6ae9-f049-1303-b70c-4609ae73d4f9",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:07.380Z"
+    },
+    {
+      "id": "d5571f2d-5938-46fb-9b21-b4641b9e1121",
+      "place_id": "7cfb6ae9-f049-1303-b70c-4609ae73d4f9",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:07.430Z"
+    },
+    {
+      "id": "cf41ed9c-a300-4bd9-8413-82517c029933",
+      "place_id": "81a3981b-b7e7-63c4-1fdf-10acb69916e6",
+      "day_of_week": 0,
+      "opens_at": "00:00:00",
+      "closes_at": "23:59:00",
+      "is_closed": false,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:26.738Z"
+    },
+    {
+      "id": "dd8f902b-e80a-4407-ace5-cc2c659d3250",
+      "place_id": "81a3981b-b7e7-63c4-1fdf-10acb69916e6",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:26.793Z"
+    },
+    {
+      "id": "d9ca6ffc-85e6-4398-85f9-acebfa8e5933",
+      "place_id": "81a3981b-b7e7-63c4-1fdf-10acb69916e6",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:26.848Z"
+    },
+    {
+      "id": "2ce146a4-5eaa-42a4-be10-41e3e2f5ee3d",
+      "place_id": "81a3981b-b7e7-63c4-1fdf-10acb69916e6",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:26.903Z"
+    },
+    {
+      "id": "97106c1f-e624-431d-b0b4-2050789aeff8",
+      "place_id": "81a3981b-b7e7-63c4-1fdf-10acb69916e6",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:27.037Z"
+    },
+    {
+      "id": "df2a7c6c-495b-4c05-996e-e8a383f42969",
+      "place_id": "81a3981b-b7e7-63c4-1fdf-10acb69916e6",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:27.092Z"
+    },
+    {
+      "id": "ed706aca-d9b5-4352-bcb9-3f4bfe3bb557",
+      "place_id": "81a3981b-b7e7-63c4-1fdf-10acb69916e6",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:19:27.147Z"
+    },
+    {
+      "id": "ae0d1897-dbd7-91ab-ff4b-e11666fdd8da",
+      "place_id": "8391e386-86a4-13aa-198e-b24e75bddfc7",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.056Z"
+    },
+    {
+      "id": "178e0966-1721-b3b2-40bf-2e5a767b9199",
+      "place_id": "8391e386-86a4-13aa-198e-b24e75bddfc7",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.056Z"
+    },
+    {
+      "id": "a8735caa-0d0e-7ee3-e073-2eb9f265c11a",
+      "place_id": "8391e386-86a4-13aa-198e-b24e75bddfc7",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.056Z"
+    },
+    {
+      "id": "81ae5073-056c-76d6-b147-63ae878b7acc",
+      "place_id": "8391e386-86a4-13aa-198e-b24e75bddfc7",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.056Z"
+    },
+    {
+      "id": "6cc050a5-7556-23f3-b4f5-9e12b158791f",
+      "place_id": "8391e386-86a4-13aa-198e-b24e75bddfc7",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.056Z"
+    },
+    {
+      "id": "6bf1a468-b2f1-b8ee-7a01-7aafadb997e8",
+      "place_id": "8391e386-86a4-13aa-198e-b24e75bddfc7",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.056Z"
+    },
+    {
+      "id": "b0845d02-c793-820b-0b65-99fec3360fc4",
+      "place_id": "8391e386-86a4-13aa-198e-b24e75bddfc7",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.056Z"
+    },
+    {
+      "id": "0ab1057a-5269-9584-7bfa-9e12be7ceb9a",
+      "place_id": "8c6f1c36-9c21-6b29-481f-d92177111c4e",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "a93aa44d-7f59-bd3b-1938-4b9815dd198d",
+      "place_id": "8c6f1c36-9c21-6b29-481f-d92177111c4e",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "fa50aa1c-29f7-d8cd-4795-946931111164",
+      "place_id": "8c6f1c36-9c21-6b29-481f-d92177111c4e",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "5cb03b0f-aec8-787a-9c92-e5a02ee50103",
+      "place_id": "8c6f1c36-9c21-6b29-481f-d92177111c4e",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "4adb6471-e799-5ce8-4c70-6a17c5882e3b",
+      "place_id": "8c6f1c36-9c21-6b29-481f-d92177111c4e",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.053Z"
+    },
+    {
+      "id": "31bca29c-caa0-3fd0-6e47-01d48a29c6b3",
+      "place_id": "93fe7a68-36e1-3c4d-b0d2-d8e371531da7",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.058Z"
+    },
+    {
+      "id": "c3d533fb-ef34-996f-0488-b178ead0130f",
+      "place_id": "93fe7a68-36e1-3c4d-b0d2-d8e371531da7",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.058Z"
+    },
+    {
+      "id": "bb2664d6-5edb-9a09-0826-651bc16405df",
+      "place_id": "93fe7a68-36e1-3c4d-b0d2-d8e371531da7",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.058Z"
+    },
+    {
+      "id": "fb14fe20-1c1b-2cd1-761d-367958e08f7c",
+      "place_id": "93fe7a68-36e1-3c4d-b0d2-d8e371531da7",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.058Z"
+    },
+    {
+      "id": "e087d334-239d-7085-ffac-68ee530b7629",
+      "place_id": "93fe7a68-36e1-3c4d-b0d2-d8e371531da7",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.058Z"
+    },
+    {
+      "id": "ccb59981-94c8-9514-8067-b384d942a329",
+      "place_id": "93fe7a68-36e1-3c4d-b0d2-d8e371531da7",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.058Z"
+    },
+    {
+      "id": "a89d86f1-bdaa-fe48-70c8-e0946e3b21f2",
+      "place_id": "9866c47a-622f-034f-d7f6-6a0d7b3e15bd",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.049Z"
+    },
+    {
+      "id": "42fe4246-a20e-9120-1e7d-8e981b7e88dd",
+      "place_id": "9866c47a-622f-034f-d7f6-6a0d7b3e15bd",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.049Z"
+    },
+    {
+      "id": "a18eeefb-af4f-93c8-0538-255575092066",
+      "place_id": "9866c47a-622f-034f-d7f6-6a0d7b3e15bd",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.049Z"
+    },
+    {
+      "id": "6072771f-6583-2fa0-f8a8-9b1d7d564bd0",
+      "place_id": "9866c47a-622f-034f-d7f6-6a0d7b3e15bd",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.049Z"
+    },
+    {
+      "id": "6b519ea1-b355-d2a7-a1e4-898d2ee601d7",
+      "place_id": "9866c47a-622f-034f-d7f6-6a0d7b3e15bd",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.049Z"
+    },
+    {
+      "id": "eaa03e9a-e0af-d61c-cd49-659a60920b5d",
+      "place_id": "9866c47a-622f-034f-d7f6-6a0d7b3e15bd",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.049Z"
+    },
+    {
+      "id": "11d3c752-0e0e-b181-177d-c9a35888840d",
+      "place_id": "9866c47a-622f-034f-d7f6-6a0d7b3e15bd",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.049Z"
+    },
+    {
+      "id": "aac1409c-9ada-eaec-0ec3-4f75941cb7f9",
+      "place_id": "9f9a3902-e39e-2b23-1857-bc41bebfd5a1",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "95b9a38e-cd57-5a90-5cc0-dd2200ef0f37",
+      "place_id": "9f9a3902-e39e-2b23-1857-bc41bebfd5a1",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "f07ee80a-54cb-81f3-ac34-8531647ce5c8",
+      "place_id": "9f9a3902-e39e-2b23-1857-bc41bebfd5a1",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "09c0007c-b928-ce70-5e7d-fcd575c72547",
+      "place_id": "9f9a3902-e39e-2b23-1857-bc41bebfd5a1",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "a6617f5b-084a-4d48-a0e0-989cb9d0c5c3",
+      "place_id": "9f9a3902-e39e-2b23-1857-bc41bebfd5a1",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "8a1242dd-080c-0e92-e8cb-b37a1ef40304",
+      "place_id": "9f9a3902-e39e-2b23-1857-bc41bebfd5a1",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "3dbf69e0-b63a-c7a3-c939-d71cf3a9de07",
+      "place_id": "9f9a3902-e39e-2b23-1857-bc41bebfd5a1",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.055Z"
+    },
+    {
+      "id": "9de2a5bf-8da6-a3aa-8468-f8b38ae83864",
+      "place_id": "a05b9244-d0a4-fcc6-0cda-2361bb00451d",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.052Z"
+    },
+    {
+      "id": "0fc74583-eb34-faa5-7139-94d8d6a5938a",
+      "place_id": "a05b9244-d0a4-fcc6-0cda-2361bb00451d",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.052Z"
+    },
+    {
+      "id": "07b16622-179a-b29a-141a-af73070b5119",
+      "place_id": "a05b9244-d0a4-fcc6-0cda-2361bb00451d",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.052Z"
+    },
+    {
+      "id": "2b3255bd-b338-271b-cfd2-0f1ba7b21d0a",
+      "place_id": "a05b9244-d0a4-fcc6-0cda-2361bb00451d",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.052Z"
+    },
+    {
+      "id": "62a83bcd-2c62-f8e8-fbb2-2629e9102bab",
+      "place_id": "a05b9244-d0a4-fcc6-0cda-2361bb00451d",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.052Z"
+    },
+    {
+      "id": "b5bb2108-dcc6-3dec-16fa-f31ecf094709",
+      "place_id": "a05b9244-d0a4-fcc6-0cda-2361bb00451d",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.052Z"
+    },
+    {
+      "id": "ad4860b2-4b8c-02c1-6d5f-830dea9bfad4",
+      "place_id": "a05b9244-d0a4-fcc6-0cda-2361bb00451d",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.052Z"
+    },
+    {
+      "id": "fa54610b-3213-4c39-be4e-bc9b1b317f23",
+      "place_id": "a1323b06-52d3-87bb-861d-dafb704a0383",
+      "day_of_week": 0,
+      "opens_at": "00:00:00",
+      "closes_at": "23:59:00",
+      "is_closed": false,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:27.155Z"
+    },
+    {
+      "id": "195c3f9e-bb1c-4d53-baa4-a20e2c2531e1",
+      "place_id": "a1323b06-52d3-87bb-861d-dafb704a0383",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:27.207Z"
+    },
+    {
+      "id": "666ff3c8-6d60-40bf-b122-edc4b00e8e38",
+      "place_id": "a1323b06-52d3-87bb-861d-dafb704a0383",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:27.258Z"
+    },
+    {
+      "id": "d617a617-100e-4b56-beb8-0db1260899cc",
+      "place_id": "a1323b06-52d3-87bb-861d-dafb704a0383",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:27.310Z"
+    },
+    {
+      "id": "ef2bbbff-6695-4e66-a789-4d8290705657",
+      "place_id": "a1323b06-52d3-87bb-861d-dafb704a0383",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:27.362Z"
+    },
+    {
+      "id": "e12dadba-6c51-4c41-bfd0-b6b173c4c55e",
+      "place_id": "a1323b06-52d3-87bb-861d-dafb704a0383",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:27.495Z"
+    },
+    {
+      "id": "8d9d9bdf-0287-40aa-8923-152cbbd4405e",
+      "place_id": "a1323b06-52d3-87bb-861d-dafb704a0383",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:17:27.547Z"
+    },
+    {
+      "id": "eba1db8f-aa7b-acea-67f0-e998af128915",
+      "place_id": "c14d4ad1-13b4-df6c-5742-37f57844e03f",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.066Z"
+    },
+    {
+      "id": "1d8da414-7560-03b9-8cec-d42e44e066cd",
+      "place_id": "cd624ed4-2ea7-7ca1-7886-d4d44969e819",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.047Z"
+    },
+    {
+      "id": "e203d05e-05f1-11ca-2b5a-05438d86b15a",
+      "place_id": "def3722c-7451-0576-9173-30d4624c07aa",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.057Z"
+    },
+    {
+      "id": "2ba6afa1-b460-fc5f-d8d2-f49c5f8afdc5",
+      "place_id": "def3722c-7451-0576-9173-30d4624c07aa",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.057Z"
+    },
+    {
+      "id": "6a62b042-43d7-5619-e828-884b9f9ac284",
+      "place_id": "def3722c-7451-0576-9173-30d4624c07aa",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.057Z"
+    },
+    {
+      "id": "379e627f-0c7f-aa4e-69b5-2d4b019ac6d9",
+      "place_id": "def3722c-7451-0576-9173-30d4624c07aa",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.057Z"
+    },
+    {
+      "id": "89b0a701-ada4-4beb-0302-a2f1e077e2ea",
+      "place_id": "def3722c-7451-0576-9173-30d4624c07aa",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.057Z"
+    },
+    {
+      "id": "fc42bacf-ea57-fcf1-da74-db18a08ab4b7",
+      "place_id": "def3722c-7451-0576-9173-30d4624c07aa",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.057Z"
+    },
+    {
+      "id": "5470004c-f9ab-1cd3-a2b9-fcf6df1ec8a4",
+      "place_id": "def3722c-7451-0576-9173-30d4624c07aa",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.057Z"
+    },
+    {
+      "id": "0835534c-a34f-4ede-ad01-f60da61588b4",
+      "place_id": "e1a10c8f-3d3c-7f0c-4687-63ba19e604db",
+      "day_of_week": 0,
+      "opens_at": "00:00:00",
+      "closes_at": "23:59:00",
+      "is_closed": false,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:37.731Z"
+    },
+    {
+      "id": "7de57738-8c69-47e8-b968-fbf523e254ec",
+      "place_id": "e1a10c8f-3d3c-7f0c-4687-63ba19e604db",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:37.781Z"
+    },
+    {
+      "id": "24e32826-4dee-4e3a-ac31-6c954a300173",
+      "place_id": "e1a10c8f-3d3c-7f0c-4687-63ba19e604db",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:37.861Z"
+    },
+    {
+      "id": "f5d058bc-da6f-42ba-a072-c5b5f86d2111",
+      "place_id": "e1a10c8f-3d3c-7f0c-4687-63ba19e604db",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:37.911Z"
+    },
+    {
+      "id": "a14dbfd9-fa6a-4439-8d41-9e51c1bbce70",
+      "place_id": "e1a10c8f-3d3c-7f0c-4687-63ba19e604db",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:37.962Z"
+    },
+    {
+      "id": "537c0ed0-0b82-4a8e-9ad3-545c50959176",
+      "place_id": "e1a10c8f-3d3c-7f0c-4687-63ba19e604db",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:38.012Z"
+    },
+    {
+      "id": "6a79af86-5528-41f5-85e5-45b96d0c57cc",
+      "place_id": "e1a10c8f-3d3c-7f0c-4687-63ba19e604db",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:38.082Z"
+    },
+    {
+      "id": "c37e2b1d-25be-4b3e-a16c-5f6a9578ec2f",
+      "place_id": "e6c5d82e-b7b0-dad5-604d-f7627e15bc2c",
+      "day_of_week": 0,
+      "opens_at": "00:00:00",
+      "closes_at": "23:59:00",
+      "is_closed": false,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:15.666Z"
+    },
+    {
+      "id": "bc8175ba-f4a7-4f3a-875c-96a02eb7f066",
+      "place_id": "e6c5d82e-b7b0-dad5-604d-f7627e15bc2c",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:15.715Z"
+    },
+    {
+      "id": "9d960cd7-4354-46c7-960a-5614fb79fc21",
+      "place_id": "e6c5d82e-b7b0-dad5-604d-f7627e15bc2c",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:15.767Z"
+    },
+    {
+      "id": "e3e28c93-bf1f-49fe-9765-64c32039f6d9",
+      "place_id": "e6c5d82e-b7b0-dad5-604d-f7627e15bc2c",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:15.817Z"
+    },
+    {
+      "id": "e59556cf-d652-49a3-86e1-996751a6b4cc",
+      "place_id": "e6c5d82e-b7b0-dad5-604d-f7627e15bc2c",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:15.867Z"
+    },
+    {
+      "id": "75ba4660-025d-42d6-9e65-0c35eb769a0f",
+      "place_id": "e6c5d82e-b7b0-dad5-604d-f7627e15bc2c",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:15.916Z"
+    },
+    {
+      "id": "be67f8da-4a03-45f0-805b-33450c29b093",
+      "place_id": "e6c5d82e-b7b0-dad5-604d-f7627e15bc2c",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-04-06T19:16:15.967Z"
+    },
+    {
+      "id": "42fed49b-de44-d263-e8b8-def9da3db0f9",
+      "place_id": "ed0ff943-641f-fd11-1cf8-31949697447a",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "654b4074-0354-dd8a-b8fb-dfe28fa7196e",
+      "place_id": "ed0ff943-641f-fd11-1cf8-31949697447a",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "d072e9b4-a3de-09c5-28bf-a47fbe80d352",
+      "place_id": "ed0ff943-641f-fd11-1cf8-31949697447a",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "e7adb61b-dc14-c727-d8d9-34bc56fb2c59",
+      "place_id": "ed0ff943-641f-fd11-1cf8-31949697447a",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "34c5d000-f78f-b2e5-3c5e-5a97ff55bdad",
+      "place_id": "ed0ff943-641f-fd11-1cf8-31949697447a",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "2698603c-dc14-5b7b-226d-cd534d71950a",
+      "place_id": "ed0ff943-641f-fd11-1cf8-31949697447a",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "5a3916db-cee7-3d27-8aef-27dc65b6579b",
+      "place_id": "ed0ff943-641f-fd11-1cf8-31949697447a",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "a6813488-3fc2-16ff-d654-aa9684747de0",
+      "place_id": "ee4a8c6b-534d-291d-e736-4e3f87579f0f",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.066Z"
+    },
+    {
+      "id": "02561822-6b9a-b40a-53ea-574ff635956a",
+      "place_id": "ee4a8c6b-534d-291d-e736-4e3f87579f0f",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.066Z"
+    },
+    {
+      "id": "27c3fcc0-6ed5-ace9-a1d0-bd674065ebff",
+      "place_id": "ee4a8c6b-534d-291d-e736-4e3f87579f0f",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.066Z"
+    },
+    {
+      "id": "157dbada-991d-0894-7dd2-2998ba606c22",
+      "place_id": "ee4a8c6b-534d-291d-e736-4e3f87579f0f",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.066Z"
+    },
+    {
+      "id": "8f4c8dda-5799-6e6c-ddcf-bd2d2ad41a1c",
+      "place_id": "f4212d16-16f2-8071-5594-e0fb9a853d71",
+      "day_of_week": 0,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "41636c41-bddf-7203-fb84-ec9825090754",
+      "place_id": "f4212d16-16f2-8071-5594-e0fb9a853d71",
+      "day_of_week": 1,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "82543201-5e76-f1a0-e4f9-923bbe395259",
+      "place_id": "f4212d16-16f2-8071-5594-e0fb9a853d71",
+      "day_of_week": 2,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "953dbc53-8fc0-c330-194f-b95365cc7443",
+      "place_id": "f4212d16-16f2-8071-5594-e0fb9a853d71",
+      "day_of_week": 3,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "619764bd-69a1-a42c-396f-2894d51f8fbf",
+      "place_id": "f4212d16-16f2-8071-5594-e0fb9a853d71",
+      "day_of_week": 4,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "d307cae4-22cb-67dc-e9c8-eefab80c07f8",
+      "place_id": "f4212d16-16f2-8071-5594-e0fb9a853d71",
+      "day_of_week": 5,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    },
+    {
+      "id": "5a32c431-b26e-d293-a6cc-8ec49d89e5a9",
+      "place_id": "f4212d16-16f2-8071-5594-e0fb9a853d71",
+      "day_of_week": 6,
+      "opens_at": null,
+      "closes_at": null,
+      "is_closed": true,
+      "slot_order": 0,
+      "created_at": "2026-03-12T16:46:13.068Z"
+    }
+  ],
+  "companhiaPortuguezaDoCha": [
+    {
+      "id": "8bd1db09-3d0d-437e-a30e-3bc640ed2d81",
+      "name": "COMPANHIA PORTUGUEZA DO CHÁ",
+      "google_place_id": "ChIJRca20oM0GQ0RHo5JLE9vhbI",
+      "google_maps_url": "https://maps.google.com/?cid=12863810296489807390&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+      "google_rating": "4.8",
+      "google_rating_count": 602,
+      "latitude": "38.709887",
+      "longitude": "-9.151451"
+    }
+  ]
+}

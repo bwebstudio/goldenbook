@@ -185,7 +185,11 @@ export async function adminPlacesRoutes(app: FastifyInstance) {
     const place = await getPlaceBySlugAdmin(slug, locale)
     if (!place) return reply.status(404).send({ error: 'PLACE_NOT_FOUND', message: 'Place not found' })
 
-    return reply.send(await buildPlaceDetailDTO(place, locale))
+    // The editor needs the real status: the public DTO has none, and the
+    // form used to assume "published", so saving a draft published it.
+    const { rows: st } = await db.query<{ status: string }>(
+      `SELECT status FROM places WHERE id = $1`, [place.id])
+    return reply.send({ ...(await buildPlaceDetailDTO(place, locale)), status: st[0]?.status ?? 'published' })
   })
 
   // ── POST /admin/places ──────────────────────────────────────────────────────

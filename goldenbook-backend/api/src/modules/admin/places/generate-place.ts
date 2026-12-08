@@ -527,19 +527,49 @@ function buildGooglePhotoUrl(photoName: string, maxWidth = 800): string {
 
 // ─── Duplicate detection ──────────────────────────────────────────────────
 
-export async function checkDuplicate(googlePlaceId: string, name: string): Promise<{ isDuplicate: boolean; existingSlug?: string }> {
-  // Check by google_place_id
+/** Lowercase, accents stripped, letters/digits/spaces only, single spaces. */
+export function normalizePlaceName(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/**
+ * Is this Google place already in the catalogue?
+ *
+ *   - same google_place_id: always a duplicate (it is the same listing)
+ *   - same name: a duplicate only in the SAME city. A brand with shops in
+ *     several cities (COMPANHIA PORTUGUEZA DO CH\u00c1 in Porto and Lisboa) has one
+ *     place per shop, each with its own address, text and photos; matching the
+ *     name across cities made the second shop impossible to add.
+ */
+export async function checkDuplicate(
+  googlePlaceId: string,
+  name: string,
+  citySlug: string,
+): Promise<{ isDuplicate: boolean; existingSlug?: string }> {
   const { rows: byGoogleId } = await db.query<{ slug: string }>(
     'SELECT slug FROM places WHERE google_place_id = $1 LIMIT 1', [googlePlaceId])
   if (byGoogleId[0]) return { isDuplicate: true, existingSlug: byGoogleId[0].slug }
 
-  // Check by normalized name (fuzzy)
-  const normalized = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').trim()
-  const { rows: byName } = await db.query<{ slug: string; name: string }>(
-    `SELECT slug, name FROM places WHERE
-      LOWER(REGEXP_REPLACE(name, '[^a-zA-Z0-9 ]', '', 'g')) = $1
-      AND status != 'archived'
-    LIMIT 1`, [normalized])
+  // The SQL side mirrors normalizePlaceName (unaccent is not installed, so the
+  // accents are folded with translate()).
+  const { rows: byName } = await db.query<{ slug: string }>(
+    `SELECT p.slug
+       FROM places p
+       JOIN destinations d ON d.id = p.destination_id
+      WHERE d.slug = $2
+        AND p.status != 'archived'
+        AND btrim(regexp_replace(regexp_replace(
+              translate(lower(p.name), '\u00e1\u00e0\u00e2\u00e3\u00e4\u00e9\u00e8\u00ea\u00eb\u00ed\u00ec\u00ee\u00ef\u00f3\u00f2\u00f4\u00f5\u00f6\u00fa\u00f9\u00fb\u00fc\u00e7\u00f1', 'aaaaaeeeeiiiiooooouuuucn'),
+              '[^a-z0-9 ]', ' ', 'g'), '\\s+', ' ', 'g')) = $1
+      LIMIT 1`,
+    [normalizePlaceName(name), citySlug],
+  )
   if (byName[0]) return { isDuplicate: true, existingSlug: byName[0].slug }
 
   return { isDuplicate: false }
@@ -602,7 +632,7 @@ export async function previewPlaceFromGoogle(googlePlaceId: string): Promise<Pla
   const subcategorySlug = TYPE_TO_SUBCATEGORY[placeType] ?? 'restaurantes'
 
   // 3. Check for duplicates
-  const { isDuplicate, existingSlug } = await checkDuplicate(google.id, name)
+  const { isDuplicate, existingSlug } = await checkDuplicate(google.id, name, citySlug)
   if (isDuplicate) {
     throw new Error(`DUPLICATE:${existingSlug}`)
   }

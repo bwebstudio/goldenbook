@@ -5,6 +5,7 @@ import { normalizeNowTimeWindows } from './admin-places.dto'
 import { translatePlaceFields, type PlaceTranslationFields } from '../../../lib/translation/deepl'
 import { autoClassifyPlace } from './auto-classify'
 import { replaceOpeningHours } from './opening-hours'
+import { setPrimaryCategory } from './primary-category'
 import { deleteAssetsIfUnreferenced, type StorageObjectRef } from './admin-images.query'
 import {
   AUTO_TARGET_LOCALES,
@@ -42,8 +43,24 @@ async function resolveSubcategoryId(
     [subcategorySlug, categoryId],
   )
   if (!rows[0])
-    throw new ValidationError(`Subcategory not found: ${subcategorySlug}`)
+    throw new ValidationError(
+      `A subcategoria "${subcategorySlug}" não pertence à categoria escolhida. Escolha outra subcategoria ou deixe-a vazia.`,
+    )
   return rows[0].id
+}
+
+/** `base`, or `base-2`, `base-3`... : the first slug no place uses yet. */
+async function firstFreeSlug(client: { query: typeof db.query }, base: string): Promise<string> {
+  const { rows } = await client.query<{ slug: string }>(
+    `SELECT slug FROM places WHERE slug = $1 OR slug ~ ('^' || $2 || '-[0-9]+$')`,
+    [base, base.replace(/[^a-z0-9-]/g, '')],
+  )
+  const taken = new Set(rows.map((r) => r.slug))
+  if (!taken.has(base)) return base
+  for (let n = 2; ; n++) {
+    const candidate = `${base}-${n}`
+    if (!taken.has(candidate)) return candidate
+  }
 }
 
 function nullify(v: string | undefined): string | null {
@@ -234,14 +251,10 @@ export async function createPlace(
   try {
     await client.query('BEGIN')
 
-    // Check slug uniqueness
-    const { rows: existing } = await client.query<{ id: string }>(
-      `SELECT id FROM places WHERE slug = $1 LIMIT 1`,
-      [input.slug],
-    )
-    if (existing[0]) {
-      throw new AppError(409, `Slug "${input.slug}" is already taken`, 'SLUG_CONFLICT')
-    }
+    // A taken slug no longer blocks the creation: a second shop of the same
+    // brand in another city (COMPANHIA PORTUGUEZA DO CHÁ, Porto and Lisboa)
+    // produces the same slug. The place gets the first free variant instead.
+    const slug = await firstFreeSlug(client, input.slug)
 
     // Check if the FULL booking system columns exist. Keyed on `booking_mode`
     // (NOT booking_enabled): booking_enabled now exists on its own, but the rest
@@ -273,7 +286,7 @@ export async function createPlace(
       '$18', '$19', '$20',
     ]
     const insertParams: unknown[] = [
-      destinationId, input.slug, input.name,
+      destinationId, slug, input.name,
       nullify(input.shortDescription), nullify(input.fullDescription),
       nullify(input.addressLine), nullify(input.websiteUrl),
       nullify(input.phone), nullify(input.email), nullify(input.bookingUrl),
@@ -575,19 +588,11 @@ export async function updatePlace(
       autoTranslation = await upsertAutoTranslationsFromPortuguese(client, placeId, portugueseFields)
     }
 
-    // Replace primary category if categorySlug is being changed
+    // Set the primary category when one is sent. A pair that is already a
+    // secondary row is promoted rather than inserted again (see
+    // primary-category.ts: re-inserting it rolled back the whole save).
     if (categoryId !== null) {
-      await client.query(
-        `DELETE FROM place_categories WHERE place_id = $1 AND is_primary = true`,
-        [placeId],
-      )
-      await client.query(
-        `
-        INSERT INTO place_categories (place_id, category_id, subcategory_id, is_primary, sort_order)
-        VALUES ($1, $2, $3, true, 0)
-        `,
-        [placeId, categoryId, subcategoryId],
-      )
+      await setPrimaryCategory(client, placeId, categoryId, subcategoryId)
     }
 
     // Sync place_destinations join table if citySlugs is provided
@@ -718,6 +723,12 @@ export async function deletePlace(placeId: string): Promise<DeletedStorageObject
       `SELECT DISTINCT asset_id FROM place_images WHERE place_id = $1`,
       [placeId],
     )
+
+    // curated_route_stops references places with ON DELETE NO ACTION, so a
+    // place that is a stop in any curated route could never be deleted: the
+    // DELETE below failed and the dashboard showed a generic error (Arneiro
+    // 1969, Bico Cultura do Vinho). The routes keep their other stops.
+    await client.query('DELETE FROM curated_route_stops WHERE place_id = $1', [placeId])
 
     const { rowCount } = await client.query('DELETE FROM places WHERE id = $1', [placeId])
     if (!rowCount) throw new NotFoundError('Place')

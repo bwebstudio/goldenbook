@@ -7,6 +7,7 @@ import {
   WEEK_ORDER,
   DEFAULT_INTERVAL,
   copyDayToAll,
+  openAllDay,
   isOvernight,
   isWeekEmpty,
   validateOpeningDayInWeek,
@@ -177,8 +178,15 @@ export default function PlaceOpeningHours({ value, onChange }: Props) {
         })}
       </div>
 
-      {!empty && (
-        <div>
+      <div className="flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          onClick={() => onChange(openAllDay())}
+          className="text-xs font-semibold text-gold hover:text-gold-dark transition-colors cursor-pointer"
+        >
+          {pf.openingHours24h}
+        </button>
+        {!empty && (
           <button
             type="button"
             onClick={() => onChange(value.map((d) => ({ ...d, closed: true, intervals: [] })))}
@@ -186,8 +194,8 @@ export default function PlaceOpeningHours({ value, onChange }: Props) {
           >
             {pf.openingHoursClear}
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

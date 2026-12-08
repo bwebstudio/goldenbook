@@ -150,6 +150,8 @@ export interface PlaceDetailDTO {
   id: string;
   slug: string;
   name: string;
+  /** Only on the admin read (GET /admin/places/by-slug/:slug). */
+  status?: string;
   placeType?: string;
   city: { slug: string; name: string };
   citySlugs?: string[];
