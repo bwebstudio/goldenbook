@@ -173,6 +173,18 @@ export function weekToPayload(week: readonly OpeningDay[]): OpeningDay[] {
   }));
 }
 
+/**
+ * Open 24 hours, every day: 00:00 to 23:59 on all seven days, the same form
+ * the Google backfill writes for a 24-hour place (hotels, for example).
+ */
+export function openAllDay(): OpeningDay[] {
+  return [0, 1, 2, 3, 4, 5, 6].map((d) => ({
+    dayOfWeek: d,
+    closed: false,
+    intervals: [{ opens: "00:00", closes: "23:59" }],
+  }));
+}
+
 /** Copy one day's schedule onto every day of the week. */
 export function copyDayToAll(week: readonly OpeningDay[], fromDay: number): OpeningDay[] {
   const source = week.find((d) => d.dayOfWeek === fromDay);

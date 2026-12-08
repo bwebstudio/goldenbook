@@ -637,6 +637,8 @@ const en = {
     openingHoursDesc: "Shown on the place page in the app and used by NOW to know whether the place is open. An interval that ends after midnight (e.g. 22:00 to 02:00) belongs to the day it opens.",
     openingHoursEmpty: "No opening hours set. The app shows no hours and NOW does not filter this place by time.",
     openingHoursClear: "Remove all hours",
+    openingHours24h: "Open 24 hours, every day",
+    shortDescTooLong: "The short description has {{count}} characters. The maximum is {{max}}: move the rest to the full description.",
     hoursOpen: "Open",
     hoursClosed: "Closed",
     hoursAddInterval: "Add interval",

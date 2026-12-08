@@ -632,6 +632,8 @@ const pt: TranslationKeys = {
     openingHoursDesc: "Mostrado na ficha do estabelecimento na aplicação e usado pelo NOW para saber se está aberto. Um intervalo que termina depois da meia-noite (ex. 22:00 a 02:00) pertence ao dia em que abre.",
     openingHoursEmpty: "Sem horário definido. A aplicação não mostra horário e o NOW não filtra este estabelecimento pela hora.",
     openingHoursClear: "Remover todo o horário",
+    openingHours24h: "Aberto 24 horas, todos os dias",
+    shortDescTooLong: "A descrição curta tem {{count}} caracteres. O máximo é {{max}}: passe o resto para a descrição completa.",
     hoursOpen: "Aberto",
     hoursClosed: "Fechado",
     hoursAddInterval: "Adicionar intervalo",
