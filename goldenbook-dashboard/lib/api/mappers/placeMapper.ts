@@ -53,6 +53,7 @@ export function mapPlaceDetailToUI(dto: PlaceDetailDTO): UIPlaceDetail {
     id: dto.id,
     slug: dto.slug,
     name: dto.name,
+    status: dto.status,
     placeType: dto.placeType ?? 'restaurant',
     city: dto.city.name,
     citySlug: dto.city.slug,

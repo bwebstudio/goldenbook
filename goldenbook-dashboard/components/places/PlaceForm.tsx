@@ -59,6 +59,18 @@ function normalizeUrl(value: string): string {
 
 // Status options are built inside the component to access translations
 
+/**
+ * The place's real status for the status dropdown. The form used to start
+ * every place as "published", so saving a draft published it. "review" is
+ * not offered by the form and stays a draft; an unknown value (an older API
+ * without status) keeps the old behaviour.
+ */
+function editableStatus(status: string | undefined): PlaceFormValues["status"] {
+  if (status === "draft" || status === "review") return "draft";
+  if (status === "archived") return "archived";
+  return "published";
+}
+
 /** Same limit as the API (admin-places.dto.ts). */
 const SHORT_DESCRIPTION_MAX = 600;
 
@@ -118,7 +130,7 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
       bookingUrl:       place.bookingUrl        ?? "",
       placeType:        place.placeType ?? "restaurant",
       ...initialCategoryPair(place.categories, place.subcategories, categories),
-      status:           "published",
+      status:           editableStatus(place.status),
       featured:         false,
       editorsPick:      false,
       reservationRelevant: place.reservationRelevant ?? false,

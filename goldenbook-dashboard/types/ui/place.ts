@@ -36,6 +36,8 @@ export interface UIPlaceDetail {
   id: string;
   slug: string;
   name: string;
+  /** draft | published | archived, from the admin read; absent elsewhere. */
+  status?: string;
   placeType: string;
   city: string;
   citySlug: string;
