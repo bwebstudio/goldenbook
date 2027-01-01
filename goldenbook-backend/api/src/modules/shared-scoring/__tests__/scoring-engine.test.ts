@@ -7,7 +7,7 @@
 //   4. Consistency: NOW and Concierge produce identical scores for same candidate
 
 import { describe, it, expect } from 'vitest'
-import { scoreCandidate, selectTopN } from '../scoring-engine'
+import { rankCandidates, scoreCandidate, selectTopN } from '../scoring-engine'
 import { applyDiversityRules } from '../diversity'
 import type { UnifiedCandidate, ScoringContext } from '../types'
 import { DEFAULT_WEIGHTS } from '../types'
@@ -500,5 +500,24 @@ describe('Diversity rules', () => {
     // With only 2 candidates, diversity should be skipped (no penalty)
     const r2After = diversified.find((r) => r.place.id === 'b')!
     expect(r2After.totalScore).toBe(r2.totalScore)
+  })
+})
+
+describe('beaches after dark', () => {
+  const beach = {
+    id: 'b', slug: 'b', name: 'Praia', city_slug: 'algarve', city_name: 'Algarve', place_type: 'beach',
+    short_description: null, editorial_summary: null, featured: false, popularity_score: null,
+    hero_bucket: null, hero_path: null, created_at: new Date(), latitude: null, longitude: null,
+    distance_meters: null, category_slugs: [], website_url: null, booking_url: null, phone: null,
+    google_maps_url: null, context_tag_slugs: ['sunset'], context_tag_max_weight: 1,
+    now_enabled: false, now_priority: 0, now_featured: false, now_time_window_match: true,
+  } as UnifiedCandidate
+  const at = (timeOfDay: ScoringContext['timeOfDay']) => rankCandidates([beach], {
+    timeOfDay, paidPlaceIds: new Set(), excludeIds: new Set(), weights: DEFAULT_WEIGHTS, surface: 'now',
+  } as ScoringContext).length
+
+  it('shows in the evening for the sunset, never late at night', () => {
+    expect(at('evening')).toBe(1)
+    expect(at('late_evening')).toBe(0)
   })
 })

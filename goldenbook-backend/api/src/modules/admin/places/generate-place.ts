@@ -152,6 +152,15 @@ const GOOGLE_TYPE_TO_PLACE_TYPE: Record<string, string> = {
   spa: 'activity', gym: 'activity', golf_course: 'activity',
   shopping_mall: 'shop', clothing_store: 'shop', jewelry_store: 'shop',
   night_club: 'venue', event_venue: 'venue',
+  performing_arts_theater: 'venue', concert_hall: 'venue',
+  lodging: 'hotel', bed_and_breakfast: 'hotel',
+  tea_house: 'cafe',
+  store: 'shop', market: 'shop', supermarket: 'shop',
+  castle: 'landmark', monument: 'landmark', cultural_landmark: 'landmark',
+  historical_place: 'landmark', city_hall: 'landmark',
+  garden: 'landmark', botanical_garden: 'landmark',
+  tour_agency: 'activity', travel_agency: 'activity',
+  real_estate_agency: 'other', airport: 'transport', car_rental: 'transport',
 }
 
 const CUISINE_MAP: Record<string, string> = {
@@ -166,11 +175,16 @@ const CUISINE_MAP: Record<string, string> = {
   vegan_restaurant: 'vegan', vegetarian_restaurant: 'vegetarian',
 }
 
-function mapPlaceType(googleTypes: string[]): string {
+export function mapPlaceType(googleTypes: string[]): string {
   for (const t of googleTypes) {
     if (GOOGLE_TYPE_TO_PLACE_TYPE[t]) return GOOGLE_TYPE_TO_PLACE_TYPE[t]
+    if (t.endsWith('_restaurant')) return 'restaurant'
+    if (t.endsWith('_store') || t.endsWith('_shop')) return 'shop'
   }
-  return 'restaurant'
+  // Unknown means unknown. This used to say 'restaurant', which is how an
+  // antiques dealer got a "welcoming restaurant" description. 'other' keeps
+  // the place out of recommendations until an editor picks the real type.
+  return 'other'
 }
 
 function extractCuisines(googleTypes: string[]): string[] {
@@ -628,8 +642,8 @@ export async function previewPlaceFromGoogle(googlePlaceId: string): Promise<Pla
     : 'lisboa'
 
   const slug = toSlug(name) + '-' + citySlug
-  const categorySlug = TYPE_TO_CATEGORY[placeType] ?? 'gastronomy'
-  const subcategorySlug = TYPE_TO_SUBCATEGORY[placeType] ?? 'restaurantes'
+  const categorySlug = TYPE_TO_CATEGORY[placeType] ?? 'experiences'
+  const subcategorySlug = TYPE_TO_SUBCATEGORY[placeType] ?? 'experiencias-unicas'
 
   // 3. Check for duplicates
   const { isDuplicate, existingSlug } = await checkDuplicate(google.id, name, citySlug)

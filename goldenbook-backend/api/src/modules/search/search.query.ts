@@ -1,59 +1,84 @@
 import { db } from '../../db/postgres'
+import { resolveEffectiveType, tagsForCorrectedType } from '../shared-scoring/effective-type'
+import { matchesText, normalize, searchPlaces, type SearchablePlace } from './search.rank'
 
 // ─── Places ───────────────────────────────────────────────────────────────────
 
-export interface SearchPlaceRow {
-  id: string
+export interface SearchPlaceRow extends SearchablePlace {
   slug: string
-  name: string
-  summary: string | null
   hero_bucket: string | null
   hero_path: string | null
-  city_slug: string
-  city_name: string
 }
 
-type PlaceScope = 'city' | 'elsewhere'
+// The whole published catalogue in one locale: a few hundred short rows, so it
+// is read once, kept for a minute and matched in memory (search.rank.ts).
+// That beats four unindexed ILIKE scans on every keystroke, and an edit in the
+// dashboard shows up in search within the minute.
+const CATALOGUE_TTL_MS = 60_000
+const catalogue = new Map<string, { at: number; rows: Promise<SearchPlaceRow[]> }>()
 
-// Shared place matcher. `scope = 'city'` searches the given city only;
-// `scope = 'elsewhere'` searches every other active city, so a user in Lisboa
-// can still find a place that lives in Madeira.
-async function searchPlaces(
-  scope: PlaceScope,
-  citySlug: string,
-  locale: string,
-  query: string,
-  limit: number,
-): Promise<SearchPlaceRow[]> {
-  const destinationJoin = scope === 'city'
-    ? 'JOIN destinations d ON d.id = p.destination_id AND d.slug = $1'
-    : 'JOIN destinations d ON d.id = p.destination_id AND d.slug <> $1 AND d.is_active = true'
+export function getSearchCatalogue(locale: string): Promise<SearchPlaceRow[]> {
+  const hit = catalogue.get(locale)
+  if (hit && Date.now() - hit.at < CATALOGUE_TTL_MS) return hit.rows
+  const rows = loadCatalogue(locale)
+  catalogue.set(locale, { at: Date.now(), rows })
+  // A failed read must not be served for the rest of the minute.
+  rows.catch(() => { if (catalogue.get(locale)?.rows === rows) catalogue.delete(locale) })
+  return rows
+}
 
-  const { rows } = await db.query<SearchPlaceRow>(
+async function loadCatalogue(locale: string): Promise<SearchPlaceRow[]> {
+  const { rows } = await db.query<SearchPlaceRow & { primary_subcategory: string | null }>(
     `
     SELECT
       p.id,
       p.slug,
-      COALESCE(NULLIF(pt.name,''), NULLIF(pt_lang.name,''), NULLIF(pt_fb.name,''), p.name)                                        AS name,
+      COALESCE(NULLIF(pt.name,''), NULLIF(pt_lang.name,''), NULLIF(pt_fb.name,''), p.name) AS name,
       COALESCE(NULLIF(pt.short_description,''), NULLIF(pt_lang.short_description,''), NULLIF(pt_fb.short_description,''), p.short_description) AS summary,
-      hero_img.bucket                                                                               AS hero_bucket,
-      hero_img.path                                                                                 AS hero_path,
-      d.slug                                                                                        AS city_slug,
-      COALESCE(NULLIF(dt.name,''), NULLIF(dt_lang.name,''), NULLIF(dt_fb.name,''), d.name)         AS city_name
+      p.address_line AS address,
+      p.place_type,
+      p.featured,
+      COALESCE(p.cuisine_types, ARRAY[]::text[]) AS cuisines,
+      cats.category,
+      cats.primary_subcategory,
+      COALESCE(cats.subcategories, ARRAY[]::text[]) AS subcategories,
+      COALESCE(
+        (SELECT array_agg(nct.slug)
+           FROM place_now_tags pnt
+           JOIN now_context_tags nct ON nct.id = pnt.tag_id
+          WHERE pnt.place_id = p.id),
+        CASE WHEN jsonb_typeof(p.context_tags_auto) = 'array'
+             THEN ARRAY(SELECT jsonb_array_elements_text(p.context_tags_auto))
+        END,
+        ARRAY[]::text[]
+      ) AS tags,
+      hero_img.bucket AS hero_bucket,
+      hero_img.path   AS hero_path,
+      d.slug          AS city_slug,
+      COALESCE(NULLIF(dt.name,''), NULLIF(dt_lang.name,''), NULLIF(dt_fb.name,''), d.name) AS city_name
     FROM places p
-    ${destinationJoin}
+    JOIN destinations d ON d.id = p.destination_id AND d.is_active = true
     LEFT JOIN destination_translations dt
-           ON dt.destination_id = d.id AND dt.locale = $2
+           ON dt.destination_id = d.id AND dt.locale = $1
     LEFT JOIN destination_translations dt_lang
-           ON dt_lang.destination_id = d.id AND dt_lang.locale = split_part($2, '-', 1) AND $2 LIKE '%-%'
+           ON dt_lang.destination_id = d.id AND dt_lang.locale = split_part($1, '-', 1) AND $1 LIKE '%-%'
     LEFT JOIN destination_translations dt_fb
            ON dt_fb.destination_id = d.id AND dt_fb.locale = 'pt'
     LEFT JOIN place_translations pt
-           ON pt.place_id = p.id AND pt.locale = $2
+           ON pt.place_id = p.id AND pt.locale = $1
     LEFT JOIN place_translations pt_lang
-           ON pt_lang.place_id = p.id AND pt_lang.locale = split_part($2, '-', 1) AND $2 LIKE '%-%'
+           ON pt_lang.place_id = p.id AND pt_lang.locale = split_part($1, '-', 1) AND $1 LIKE '%-%'
     LEFT JOIN place_translations pt_fb
            ON pt_fb.place_id = p.id AND pt_fb.locale = 'en'
+    LEFT JOIN LATERAL (
+      SELECT (array_agg(c.slug ORDER BY pc.is_primary DESC NULLS LAST, pc.sort_order))[1] AS category,
+             (array_agg(s.slug ORDER BY pc.is_primary DESC NULLS LAST, pc.sort_order))[1] AS primary_subcategory,
+             array_remove(array_agg(s.slug), NULL)                                        AS subcategories
+        FROM place_categories pc
+        JOIN categories c ON c.id = pc.category_id
+        LEFT JOIN subcategories s ON s.id = pc.subcategory_id
+       WHERE pc.place_id = p.id
+    ) cats ON true
     LEFT JOIN LATERAL (
       SELECT ma.bucket, ma.path
       FROM   place_images pi
@@ -64,35 +89,28 @@ async function searchPlaces(
       LIMIT  1
     ) hero_img ON true
     WHERE p.status = 'published'
-      AND (
-        COALESCE(NULLIF(pt.name,''), NULLIF(pt_lang.name,''), NULLIF(pt_fb.name,''), p.name) ILIKE '%' || $3 || '%'
-        OR COALESCE(NULLIF(pt.short_description,''), NULLIF(pt_lang.short_description,''), NULLIF(pt_fb.short_description,''), p.short_description) ILIKE '%' || $3 || '%'
-      )
-    ORDER BY p.featured DESC, p.published_at DESC NULLS LAST
-    LIMIT $4
+    ORDER BY p.featured DESC, p.published_at DESC NULLS LAST, p.id
     `,
-    [citySlug, locale, query, limit],
+    [locale],
   )
-  return rows
+  return rows.map(({ primary_subcategory, ...row }) => {
+    const type = resolveEffectiveType(row.place_type, row.category, primary_subcategory)
+    return type === row.place_type
+      ? row
+      : { ...row, place_type: type, tags: tagsForCorrectedType(type, row.tags) }
+  })
 }
 
-export function findPlaces(
+/** Matches in `citySlug`, and the best few everywhere else. */
+export async function findPlaces(
   citySlug: string,
   locale: string,
   query: string,
-  limit = 10,
-): Promise<SearchPlaceRow[]> {
-  return searchPlaces('city', citySlug, locale, query, limit)
-}
-
-// Published places matching `query` in every city except `citySlug`.
-export function findPlacesElsewhere(
-  citySlug: string,
-  locale: string,
-  query: string,
-  limit = 5,
-): Promise<SearchPlaceRow[]> {
-  return searchPlaces('elsewhere', citySlug, locale, query, limit)
+  limit = 30,
+  elsewhereLimit = 5,
+): Promise<{ places: SearchPlaceRow[]; elsewhere: SearchPlaceRow[] }> {
+  const { here, elsewhere } = searchPlaces(await getSearchCatalogue(locale), citySlug, query)
+  return { places: here.slice(0, limit), elsewhere: elsewhere.slice(0, elsewhereLimit) }
 }
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
@@ -138,18 +156,12 @@ export async function findRoutes(
       AND cr.is_active = true
       AND cr.starts_at <= now()
       AND cr.expires_at > now()
-      AND (
-        cr.title ILIKE '%' || $3 || '%'
-        OR cr.summary ILIKE '%' || $3 || '%'
-        OR cr.title_translations->>$2 ILIKE '%' || $3 || '%'
-        OR cr.summary_translations->>$2 ILIKE '%' || $3 || '%'
-      )
     ORDER BY cr.route_type = 'sponsored' DESC, cr.created_at DESC
-    LIMIT $4
     `,
-    [citySlug, locale.split('-')[0], query, limit],
+    [citySlug, locale.split('-')[0]],
   )
-  return rows
+  // A handful per city at any time, so whole words are matched here.
+  return rows.filter((r) => matchesText(query, r.title, r.summary)).slice(0, limit)
 }
 
 // ─── Categories ───────────────────────────────────────────────────────────────
@@ -185,11 +197,11 @@ export async function findCategories(
     LEFT JOIN category_translations ct_fb
            ON ct_fb.category_id = c.id AND ct_fb.locale = 'en'
     WHERE c.is_active = true
-      AND COALESCE(NULLIF(ct.name,''), NULLIF(ct_lang.name,''), NULLIF(ct_fb.name,''), c.slug) ILIKE '%' || $3 || '%'
     ORDER BY c.sort_order ASC, c.id ASC
-    LIMIT $4
     `,
-    [citySlug, locale, query, limit],
+    [citySlug, locale],
   )
-  return rows
+  // Matched here rather than in SQL so "gastronomia" finds "Gastronomía".
+  const q = normalize(query)
+  return q ? rows.filter((r) => normalize(r.name).includes(q)).slice(0, limit) : []
 }

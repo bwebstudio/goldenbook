@@ -6,7 +6,8 @@
 // context tags, time windows, and moment match.
 
 import { db } from '../../db/postgres'
-import { EXCLUDE_NON_VISITABLE_SQL } from '../shared-scoring/place-types'
+import { EXCLUDE_NON_VISITABLE_SQL, NON_VISITABLE_PLACE_TYPES } from '../shared-scoring/place-types'
+import { resolveEffectiveType, tagsForCorrectedType } from '../shared-scoring/effective-type'
 import {
   DEFAULT_TIMEZONE, closingTimeSql, localNowSql, placeOpenOrUnknownSql,
 } from '../../shared/opening-hours'
@@ -43,6 +44,8 @@ export interface NowScoredPlace {
   /** Last time a real user opened this place. Null means nobody ever has. */
   last_viewed_at: Date | null
   category_slugs: string[]
+  primary_category: string | null
+  primary_subcategory: string | null
   // ── Place detail fields ──
   cuisine_types: string[] | null
   classification_subcategory: string | null
@@ -207,6 +210,8 @@ export async function getNowCandidates(
       ${closingTimeSql('p.id', localNowSql(tz))} AS closes_at_today,
       pe.last_viewed_at,
       (${categorySlugsExpr}) AS category_slugs,
+      prim.category AS primary_category,
+      prim.subcategory AS primary_subcategory,
       -- Place detail fields for eyebrow display
       p.cuisine_types,
       (p.classification_auto->>'subcategory') AS classification_subcategory,
@@ -249,6 +254,15 @@ export async function getNowCandidates(
       LIMIT 1
     ) hero_img ON true
     LEFT JOIN place_stats ps ON ps.place_id = p.id
+    LEFT JOIN LATERAL (
+      SELECT c.slug AS category, s.slug AS subcategory
+      FROM place_categories pc
+      JOIN categories c ON c.id = pc.category_id
+      LEFT JOIN subcategories s ON s.id = pc.subcategory_id
+      WHERE pc.place_id = p.id
+      ORDER BY pc.is_primary DESC NULLS LAST, pc.sort_order ASC
+      LIMIT 1
+    ) prim ON true
     WHERE d.slug = lower($1)
       AND p.status = 'published'
       AND p.is_active = true
@@ -301,7 +315,23 @@ export async function getNowCandidates(
     params,
   )
 
+  return correctPlaceTypes(rows)
+}
+
+/**
+ * Replace a place_type that contradicts the editorial category, along with the
+ * context tags that came with it, and drop what turns out not to be visitable.
+ * See shared-scoring/effective-type.ts.
+ */
+export function correctPlaceTypes<T extends Pick<NowScoredPlace,
+  'place_type' | 'primary_category' | 'primary_subcategory' | 'context_tag_slugs'>>(rows: T[]): T[] {
   return rows
+    .map((row) => {
+      const type = resolveEffectiveType(row.place_type, row.primary_category, row.primary_subcategory)
+      if (type === row.place_type) return row
+      return { ...row, place_type: type, context_tag_slugs: tagsForCorrectedType(type, row.context_tag_slugs) }
+    })
+    .filter((row) => !(NON_VISITABLE_PLACE_TYPES as readonly string[]).includes(row.place_type))
 }
 
 /**
