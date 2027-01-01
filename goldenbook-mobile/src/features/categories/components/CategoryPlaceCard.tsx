@@ -2,16 +2,18 @@ import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ProgressiveImage } from '@/components/ui/ProgressiveImage';
 import { getStorageUrl } from '@/utils/storage';
-import type { CategoryPlaceDTO } from '../types';
+import { formatKm, type FilteredPlace } from '../filters';
+import { useSettingsStore } from '@/store/settingsStore';
 import { openPlace } from '@/features/place-detail/openPlace';
 import { displayPlaceName } from '@/utils/placeName';
 
 interface CategoryPlaceCardProps {
-  place: CategoryPlaceDTO;
+  place: FilteredPlace;
 }
 
 export function CategoryPlaceCard({ place }: CategoryPlaceCardProps) {
   const router = useRouter();
+  const locale = useSettingsStore((s) => s.locale);
   // Category grid card (aspect 4:3) — card variant.
   const imageUri = getStorageUrl(place.heroImage.bucket, place.heroImage.path, 'card');
 
@@ -29,7 +31,7 @@ export function CategoryPlaceCard({ place }: CategoryPlaceCardProps) {
           className="text-[9px] font-bold uppercase tracking-widest text-primary/70 mb-1"
           numberOfLines={1}
         >
-          {place.cityName}
+          {place.distanceKm != null ? formatKm(place.distanceKm, locale) : place.cityName}
         </Text>
         <Text
           className="text-navy font-bold text-sm leading-snug uppercase"

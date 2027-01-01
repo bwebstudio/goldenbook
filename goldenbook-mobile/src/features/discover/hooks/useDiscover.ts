@@ -23,9 +23,9 @@ export function useDiscover() {
   // chance to restore the persisted session — otherwise a cold start races
   // the session restoration and the request goes out unauthenticated, the
   // backend replies 401, and the screen renders the false "Could not load
-  // your feed" error even though the user is logged in.
+  // your feed" error even though the user is logged in. A session is not
+  // required: guests get the same feed.
   const isAuthHydrated = useAuthStore((s) => s.isHydrated);
-  const hasSession     = useAuthStore((s) => !!s.session);
 
   // Use a string key for interests so the query identity is stable across
   // re-renders (Zustand can produce a new array reference even when the
@@ -46,7 +46,7 @@ export function useDiscover() {
     // would fire /discover?city= (empty) and the backend replies 404
     // NotFoundError('City') — surfaced to the user as "Não foi possível
     // carregar o feed."
-    enabled: isAuthHydrated && hasSession && isAppHydrated && city.length > 0,
+    enabled: isAuthHydrated && isAppHydrated && city.length > 0,
     staleTime: 1000 * 60 * 10, // 10 min — editorial content doesn't change fast
     // Tolerate transient Railway cold-starts / mobile-network blips on the
     // very first request after launch. Without retries a single ECONNABORTED

@@ -1,6 +1,13 @@
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useAuthStore } from '@/store/authStore';
 import { useSettingsStore } from '@/store/settingsStore';
+import {
+  applyQueueToSaved,
+  GUEST_OWNER,
+  queueForUser,
+  useMutationQueueStore,
+} from '@/store/mutationQueueStore';
 import { savedApi } from '../api';
 
 // The saved list belongs to one user, and the React Query cache is persisted
@@ -16,7 +23,15 @@ export function useSaved() {
   const userId  = useAuthStore((s) => s.user?.id ?? null);
   const locale  = useSettingsStore((s) => s.locale);
 
-  return useQuery({
+  const queue         = useMutationQueueStore((s) => s.queue);
+  const queueHydrated = useMutationQueueStore((s) => s.isHydrated);
+  // Without an account the list lives on the device.
+  const guestSaved = useMemo(
+    () => (userId ? null : applyQueueToSaved(undefined, queueForUser(queue, GUEST_OWNER))),
+    [userId, queue],
+  );
+
+  const query = useQuery({
     queryKey: SAVED_QUERY_KEY(userId, locale),
     queryFn: () => savedApi.getSaved(locale),
     enabled: !!session && !!userId,
@@ -27,4 +42,12 @@ export function useSaved() {
     // back online.
     meta: { cacheable: true },
   });
+
+  return {
+    data:      guestSaved ?? query.data,
+    isLoading: guestSaved ? !queueHydrated : query.isLoading,
+    isError:   guestSaved ? false : query.isError,
+    refetch:   query.refetch,
+    isGuest:   !userId,
+  };
 }

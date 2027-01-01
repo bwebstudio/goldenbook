@@ -62,9 +62,10 @@ export function useSavePlace(placeId: string, options: UseSavePlaceOptions = {})
       // We persist the intent in the queue so it'll replay against the
       // server the moment we reconnect. From the user's perspective the
       // heart turned red instantly; the network round-trip is invisible.
-      if (!isOnline) {
+      // Without an account the queue is the saved list (see useSaved).
+      if (!isOnline || !userId) {
         useMutationQueueStore.getState().enqueueSave(kind, placeId, snapshot);
-        return { wasSaved: currentlySaved, queued: true };
+        return { wasSaved: currentlySaved, queued: !!userId };
       }
 
       try {
@@ -95,6 +96,7 @@ export function useSavePlace(placeId: string, options: UseSavePlaceOptions = {})
     },
 
     onMutate: async () => {
+      if (!userId) return {};
       const key = SAVED_QUERY_KEY(userId, locale);
       await queryClient.cancelQueries({ queryKey: ['saved'] });
       const prev = queryClient.getQueryData<SavedResponse>(key);
@@ -131,12 +133,13 @@ export function useSavePlace(placeId: string, options: UseSavePlaceOptions = {})
 
     onError: (err, _vars, ctx) => {
       console.warn('[useSavePlace] mutation failed:', err);
-      if (ctx?.prev) {
+      if (ctx && 'prev' in ctx && ctx.prev) {
         queryClient.setQueryData(SAVED_QUERY_KEY(userId, locale), ctx.prev);
       }
     },
 
     onSettled: () => {
+      if (!userId) return;
       // Only invalidate if we're online — otherwise the refetch would
       // immediately fail and React Query would retry, which on slow
       // mobile networks delays the next user-initiated render. The

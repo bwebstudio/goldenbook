@@ -26,6 +26,7 @@ import {
   fetchSearchAnalytics,
   fetchRetentionAnalytics,
   fetchPushAnalytics,
+  fetchGuestAnalytics,
   fetchAttributionAnalytics,
   type AnalyticsAudience,
   type AnalyticsPeriod,
@@ -35,11 +36,13 @@ import {
   type SearchAnalytics,
   type RetentionAnalytics,
   type PushAnalytics,
+  type GuestAnalytics,
   type AttributionAnalytics,
 } from "@/lib/api/analytics-v2";
 import { BlockError, KpiCard, LegendDot, TopList } from "@/components/analytics/atoms";
 import { fill, formatPct, formatSec, shortDate } from "@/components/analytics/format";
 import RetentionBlock from "@/components/analytics/RetentionBlock";
+import GuestsBlock from "@/components/analytics/GuestsBlock";
 import PushBlock from "@/components/analytics/PushBlock";
 import AttributionBlock from "@/components/analytics/AttributionBlock";
 
@@ -51,6 +54,7 @@ type Bundle = {
   retention: RetentionAnalytics | null;
   push: PushAnalytics | null;
   attribution: AttributionAnalytics | null;
+  guests: GuestAnalytics | null;
 };
 
 export default function UserBehaviorV2Client() {
@@ -81,10 +85,11 @@ export default function UserBehaviorV2Client() {
       fetchRetentionAnalytics(audience),
       fetchPushAnalytics(period, audience),
       fetchAttributionAnalytics(period, audience),
+      fetchGuestAnalytics(period, audience),
     ]).then((results) => {
       if (cancelled) return;
-      const [u, c, f, s, r, p, at] = results;
-      const names = ["users", "content", "features", "search", "retention", "push", "attribution"];
+      const [u, c, f, s, r, p, at, g] = results;
+      const names = ["users", "content", "features", "search", "retention", "push", "attribution", "guests"];
       results.forEach((res, i) => {
         if (res.status === "rejected") {
           console.error(`[UserBehaviorV2] ${names[i]} analytics failed:`, res.reason);
@@ -105,6 +110,7 @@ export default function UserBehaviorV2Client() {
           retention:   r.status === "fulfilled" ? r.value : null,
           push:        p.status === "fulfilled" ? p.value : null,
           attribution: at.status === "fulfilled" ? at.value : null,
+          guests:      g.status === "fulfilled" ? g.value : null,
         },
       });
     });
@@ -171,6 +177,7 @@ export default function UserBehaviorV2Client() {
         <>
           {data.users       ? <UsersBlock    d={data.users}    t={a} /> : <BlockError title={a.usersTitle} message={a.blockError} />}
           {data.retention   ? <RetentionBlock d={data.retention} t={a} /> : <BlockError title={a.retentionTitle} message={a.blockError} />}
+          {data.guests      ? <GuestsBlock   d={data.guests}   t={a} /> : <BlockError title={a.guestsTitle} message={a.blockError} />}
           {data.content     ? <ContentBlock  d={data.content}  t={a} /> : <BlockError title={a.contentTitle} message={a.blockError} />}
           {data.attribution ? <AttributionBlock d={data.attribution} t={a} /> : <BlockError title={a.attributionTitle} message={a.blockError} />}
           {data.features    ? <FeaturesBlock d={data.features} t={a} /> : <BlockError title={a.featuresTitle} message={a.blockError} />}

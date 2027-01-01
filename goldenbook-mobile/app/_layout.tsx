@@ -89,16 +89,17 @@ class AppErrorBoundary extends React.Component<
 // still covers the screen, so the correct screen is already underneath when
 // the overlay fades out.
 // Implements the entry flow:
-//   not authed           → /auth/login
-//   authed, no locality  → /select-destination
-//   authed + locality    → /(tabs)  (no-op if already there)
+//   no locality          → /select-destination
+//   locality, first run  → /onboarding/interests (can be skipped)
+//   otherwise            → /(tabs)  (no-op if already there)
+// An account is never required. /auth is somewhere people choose to go, and
+// app/auth/_layout.tsx takes them back once they have signed in.
 //
 // Returns true once the current location is where the entry flow wants it
 // (no redirect pending). The splash overlay waits on this so a screen that is
 // about to be replaced never flashes.
 
 function useNavigationGuard(ready: boolean): boolean {
-  const session                       = useAuthStore((s) => s.session);
   const authHydrated                  = useAuthStore((s) => s.isHydrated);
   const isHydrated                    = useAppStore((s) => s.isHydrated);
   const hasExplicitlySelectedLocality = useAppStore((s) => s.hasExplicitlySelectedLocality);
@@ -113,21 +114,20 @@ function useNavigationGuard(ready: boolean): boolean {
   const canRun = ready && authHydrated && isHydrated && onboardingHydrated;
 
   const seg0         = segments[0] as string | undefined;
-  const inAuth       = seg0 === 'auth';
   const inSelectDest = seg0 === 'select-destination';
   const inOnboarding = seg0 === 'onboarding';
+  // Signing in and its legal texts can be opened from the first-run screens.
+  const inOptional   = seg0 === 'auth' || seg0 === 'info';
 
   let target: string | null = null;
-  if (canRun) {
-    if (!session) {
-      if (!inAuth) target = '/auth';
-    } else if (!hasExplicitlySelectedLocality) {
+  if (canRun && !inOptional) {
+    if (!hasExplicitlySelectedLocality) {
       if (!inSelectDest) target = '/select-destination';
     } else if (!onboardingCompleted) {
       if (!inOnboarding) target = '/onboarding/interests';
     } else {
       // Don't redirect away from select-destination — user may be changing their city.
-      if (inAuth || inOnboarding) target = '/(tabs)';
+      if (inOnboarding) target = '/(tabs)';
     }
   }
 
@@ -138,7 +138,7 @@ function useNavigationGuard(ready: boolean): boolean {
       router.replace(target as any);
     } else if (!target) {
       // Settled. Forget the last redirect so the same target can be used
-      // again later (e.g. sign out → /auth, sign in, sign out → /auth).
+      // again later (e.g. after deleting the account).
       lastRedirect.current = null;
     }
   }, [canRun, target, router]);
@@ -352,6 +352,8 @@ function useOfflineQueueFlush() {
     // so a flicker between mount and the effect running won't burn the queue
     // against an offline socket.
     if (!isHydrated || !isOnline || !userId) return;
-    void flush();
+    // Saves made before signing in only reach the server here, so the list
+    // fetched at sign-in does not have them yet.
+    void flush().then(() => queryClient.invalidateQueries({ queryKey: ['saved'] }));
   }, [isOnline, isHydrated, userId, flush]);
 }

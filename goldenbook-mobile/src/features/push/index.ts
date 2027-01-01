@@ -3,6 +3,7 @@ export {
   getPushToken,
   enablePush,
   disablePush,
+  unregisterPush,
   hasPushPermission,
   PUSH_SUPPORTED,
 } from './usePushRegistration';

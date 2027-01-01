@@ -33,6 +33,9 @@ export const en = {
   },
 
   profile: {
+    guestTitle: 'Browsing without an account',
+    guestBody: 'Sign in to keep your saved places on any phone and get the evening plan.',
+    guestCta: 'Sign in or create account',
     title: 'Account',
     myAccount: 'My Account',
     information: 'Information',
@@ -64,6 +67,8 @@ export const en = {
   },
 
   saved: {
+    guestNote: 'These are saved on this phone only.',
+    guestCta: 'Sign in so you do not lose them',
     title: 'Saved',
     places: 'Places',
     routes: 'Routes',
@@ -281,6 +286,13 @@ export const en = {
   },
 
   category: {
+    openNow: 'Open now',
+    nearMe: 'Near me',
+    noneOpen: 'None of these places are open right now.',
+    locationOffTitle: 'Location is off',
+    locationOffBody: 'To see what is near you, allow location access in Settings.',
+    locationFailed: 'We could not find your location. Try again in a moment.',
+    openSettings: 'Open Settings',
     featured: 'Featured',
     allIn: 'All in',
     viewOnMap: 'View on map',
@@ -297,6 +309,7 @@ export const en = {
   },
 
   onboarding: {
+    skip: 'Skip for now',
     interestsHeading: 'What would you\nlove to discover?',
     interestsSubheading: 'Pick at least 2, up to 5.',
     // Core 10 interests used by onboarding
@@ -383,6 +396,7 @@ export const en = {
 
   // ─── Authentication ───────────────────────────────────────────────────────
   auth: {
+    alreadyHaveAccount: 'Already have an account? Sign in',
     // ── Auth entry screen ────────────────────────────────────────────────
     entryHeadline: "Discover Portugal's\nfinest places.",
     entrySubheadline: 'Curated restaurants, hotels and experiences\nhandpicked across Portugal.',

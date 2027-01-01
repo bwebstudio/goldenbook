@@ -27,13 +27,15 @@ const PROMPT_DELAY_MS = 700;
 
 export function onPositiveMoment(kind: PositiveMoment): void {
   const settings = useSettingsStore.getState();
-  if (!settings.isHydrated || !useAuthStore.getState().session) return;
+  if (!settings.isHydrated) return;
+  // The ritual is sent to an account, so guests are not invited to it.
+  const signedIn = !!useAuthStore.getState().session;
 
   const moments = settings.addPositiveMoment();
 
   setTimeout(() => {
     void (async () => {
-      if (kind === 'save' && (await maybeInviteToRitual())) return;
+      if (signedIn && kind === 'save' && (await maybeInviteToRitual())) return;
       if (moments >= REVIEW_AFTER_MOMENTS) await maybeAskForReview();
     })();
   }, PROMPT_DELAY_MS);

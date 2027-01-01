@@ -20,6 +20,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useAppStore } from '@/store/appStore';
+import { useAuthStore } from '@/store/authStore';
 import { LocationCard } from '@/components/LocationCard';
 import { useTranslation } from '@/i18n';
 
@@ -34,6 +35,9 @@ export default function SelectDestinationScreen() {
   const completeLocalitySelection = useAppStore((s) => s.completeLocalitySelection);
   const router                    = useRouter();
   const t                         = useTranslation();
+  // Only on the first run: later this screen just changes the city.
+  const firstRun                  = useAppStore((s) => !s.hasExplicitlySelectedLocality);
+  const signedIn                  = useAuthStore((s) => !!s.session);
 
   // No pre-selection — user must make an explicit tap.
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
@@ -106,6 +110,17 @@ export default function SelectDestinationScreen() {
               : t.destinationPicker.choose}
           </Text>
         </TouchableOpacity>
+
+        {firstRun && !signedIn && (
+          <TouchableOpacity
+            onPress={() => router.push('/auth')}
+            activeOpacity={0.7}
+            style={styles.signIn}
+            accessibilityRole="button"
+          >
+            <Text style={styles.signInText}>{t.auth.alreadyHaveAccount}</Text>
+          </TouchableOpacity>
+        )}
       </View>
     </SafeAreaView>
   );
@@ -114,6 +129,16 @@ export default function SelectDestinationScreen() {
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
 const styles = StyleSheet.create({
+  signIn: {
+    alignItems: 'center',
+    paddingTop: 14,
+  },
+  signInText: {
+    fontFamily: 'Inter_500Medium',
+    fontSize: 13,
+    color: NAVY,
+    textDecorationLine: 'underline',
+  },
   root: {
     flex: 1,
     backgroundColor: IVORY,

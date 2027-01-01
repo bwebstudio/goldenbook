@@ -119,6 +119,20 @@ export async function fetchRetentionAnalytics(audience: AnalyticsAudience = "cor
   return apiGet<RetentionAnalytics>("/api/v1/admin/analytics/retention", { audience });
 }
 
+// ── Without an account (app 1.3.0+) ──────────────────────────────────────────
+export interface GuestAnalytics {
+  period: number;
+  sessions: number;
+  sessionsWithPlaceOpen: number;
+  newInstalls: number;
+  returnedNextDayPct: number | null;
+  signedInFromGuest: number;
+}
+
+export async function fetchGuestAnalytics(period: AnalyticsPeriod = "30", audience: AnalyticsAudience = "core"): Promise<GuestAnalytics> {
+  return apiGet<GuestAnalytics>("/api/v1/admin/analytics/guests", { period, audience });
+}
+
 // ── Push ritual ──────────────────────────────────────────────────────────────
 // null platform/city = the app did not report it.
 export interface PushAnalytics {
