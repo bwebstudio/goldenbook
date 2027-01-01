@@ -30,7 +30,7 @@ import { useEffect } from 'react';
 import { Alert, Linking, Platform } from 'react-native';
 import * as Application from 'expo-application';
 import { api } from '@/api/endpoints';
-import { useAuthStore } from '@/store/authStore';
+import { useOnboardingStore } from '@/store/onboardingStore';
 import { useNetworkStore } from '@/store/networkStore';
 import { useSettingsStore, type Locale } from '@/store/settingsStore';
 
@@ -208,10 +208,9 @@ export async function checkForAppUpdate(): Promise<void> {
     return;
   }
 
-  // Don't pile a "recommended" Alert on top of the auth flow — the user is
-  // mid-task and we'd rather catch them on the next cold start once they're
-  // signed in. Forced updates always show, regardless of auth state.
-  if (isRecommended && !useAuthStore.getState().session) return;
+  // Don't pile a "recommended" Alert on top of the first-run screens: catch
+  // them on the next cold start. Forced updates always show.
+  if (isRecommended && !useOnboardingStore.getState().completed) return;
 
   const locale = useSettingsStore.getState().locale;
   const msg = pickMessages(cfg.messages, locale);

@@ -38,7 +38,8 @@ interface OnboardingState {
 
   setInterests: (interests: string[]) => void;
   setExplorationStyle: (style: ExplorationStyle) => void;
-  completeOnboarding: (interests: string[], style: ExplorationStyle) => void;
+  /** `style` is null when the person skipped the questions. */
+  completeOnboarding: (interests: string[], style: ExplorationStyle | null) => void;
 
   /** Called on sign-out so onboarding re-runs on the next account. */
   resetOnboarding: () => void;

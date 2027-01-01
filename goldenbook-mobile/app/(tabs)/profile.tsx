@@ -113,6 +113,7 @@ export default function ProfileScreen() {
                   // expects a completely clean slate if they re-register.
                   resetOnboarding();
                   await signOut();
+                  resetLocality();
                   Alert.alert('', t.profile.deleteAccountSuccess);
                 } catch (err: any) {
                   if (__DEV__) console.warn('[deleteAccount] failed:', err);
@@ -134,8 +135,7 @@ export default function ProfileScreen() {
       {
         text: t.profile.signOut,
         style: 'destructive',
-        // Navigation guard in _layout.tsx automatically redirects to /auth
-        // when session becomes null after signOut().
+        // They stay here, now as a guest.
         onPress: signOut,
       },
     ]);
@@ -198,10 +198,27 @@ export default function ProfileScreen() {
           <View style={styles.avatarWrap}>
             {photoURL ? (
               <Image source={{ uri: photoURL }} style={styles.avatarImage} contentFit="cover" transition={200} />
-            ) : (
+            ) : user ? (
               <Text style={styles.avatarInitials}>{initials}</Text>
+            ) : (
+              <Ionicons name="person-outline" size={36} color={colors.primary} />
             )}
           </View>
+
+          {!user && (
+            <View style={styles.guest}>
+              <Text style={styles.heroName}>{t.profile.guestTitle}</Text>
+              <Text style={styles.guestBody}>{t.profile.guestBody}</Text>
+              <TouchableOpacity
+                onPress={() => router.push('/auth')}
+                activeOpacity={0.85}
+                style={styles.guestBtn}
+                accessibilityRole="button"
+              >
+                <Text style={styles.guestBtnText}>{t.profile.guestCta}</Text>
+              </TouchableOpacity>
+            </View>
+          )}
 
           {displayName ? (
             <Text style={styles.heroName}>{displayName}</Text>
@@ -242,7 +259,8 @@ export default function ProfileScreen() {
               label={t.profile.language}
               onPress={() => router.push('/language')}
             />
-            {PUSH_SUPPORTED && (
+            {/* The ritual is sent to an account. */}
+            {PUSH_SUPPORTED && user && (
               <MenuRow
                 label={t.profile.notifications}
                 onPress={() => router.push('/notifications')}
@@ -276,7 +294,7 @@ export default function ProfileScreen() {
           </SectionCard>
 
           {/* ── Delete account & Sign out ── */}
-          <View style={[styles.sectionCard, styles.section]}>
+          {user && <View style={[styles.sectionCard, styles.section]}>
             {deleting ? (
               <View style={[styles.row, styles.rowDivider]}>
                 <ActivityIndicator size="small" color="#B94040" />
@@ -288,7 +306,7 @@ export default function ProfileScreen() {
               <MenuRow label={t.profile.deleteAccount} onPress={handleDeleteAccount} destructive />
             )}
             <MenuRow label={t.profile.signOut} onPress={handleSignOut} destructive isLast />
-          </View>
+          </View>}
 
           {/* Dev tools removed — use Expo DevMenu instead */}
         </View>
@@ -358,6 +376,30 @@ const styles = StyleSheet.create({
     color: `${colors.navy.DEFAULT}50`,
     marginBottom: spacing.md,
     letterSpacing: 0.2,
+  },
+  guest: {
+    alignItems: 'center',
+    paddingHorizontal: spacing.xl,
+    marginBottom: spacing.base,
+  },
+  guestBody: {
+    fontSize: typography.bodySmall,
+    fontFamily: typography.sans,
+    color: `${colors.navy.DEFAULT}A6`,
+    textAlign: 'center',
+    lineHeight: 20,
+    marginBottom: spacing.base,
+  },
+  guestBtn: {
+    backgroundColor: colors.navy.DEFAULT,
+    borderRadius: radius.full,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+  },
+  guestBtnText: {
+    fontSize: typography.bodySmall,
+    fontFamily: typography.sansSemibold,
+    color: colors.ivory.DEFAULT,
   },
   cityPill: {
     flexDirection: 'row',

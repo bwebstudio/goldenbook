@@ -41,7 +41,8 @@ export function useSaveRoute(routeId: string, options: UseSaveRouteOptions = {})
           }
         : undefined;
 
-      if (!isOnline) {
+      // Without an account the queue is the saved list (see useSaved).
+      if (!isOnline || !userId) {
         useMutationQueueStore.getState().enqueueSave(kind, routeId, snapshot);
         return;
       }
@@ -60,6 +61,7 @@ export function useSaveRoute(routeId: string, options: UseSaveRouteOptions = {})
     },
 
     onMutate: async () => {
+      if (!userId) return {};
       const key = SAVED_QUERY_KEY(userId, locale);
       await queryClient.cancelQueries({ queryKey: ['saved'] });
       const prev = queryClient.getQueryData<SavedResponse>(key);
@@ -92,12 +94,13 @@ export function useSaveRoute(routeId: string, options: UseSaveRouteOptions = {})
 
     onError: (err, _vars, ctx) => {
       console.warn('[useSaveRoute] mutation failed:', err);
-      if (ctx?.prev) {
+      if (ctx && 'prev' in ctx && ctx.prev) {
         queryClient.setQueryData(SAVED_QUERY_KEY(userId, locale), ctx.prev);
       }
     },
 
     onSettled: () => {
+      if (!userId) return;
       if (useNetworkStore.getState().isOnline) {
         queryClient.invalidateQueries({ queryKey: ['saved'] });
       }

@@ -28,7 +28,10 @@ import Constants from 'expo-constants';
 
 import { useAppStore } from '@/store/appStore';
 import { useSettingsStore } from '@/store/settingsStore';
+import { useAuthStore } from '@/store/authStore';
+import { useOnboardingStore } from '@/store/onboardingStore';
 import { getSessionId, rotateSessionId } from '@/api/client';
+import { trackSessionStart } from './sessionStartEvent';
 import { sessionStart, sessionPing, sessionEnd, track } from './track';
 
 const PING_MS = 60_000;
@@ -66,7 +69,10 @@ export function useSessionLifecycle(): void {
   // carry the real city / locale instead of the defaults.
   const settingsHydrated = useSettingsStore((s) => s.isHydrated);
   const appHydrated      = useAppStore((s) => s.isHydrated);
-  const ready = settingsHydrated && appHydrated;
+  // These two decide whether the event says guest or account, new or updated.
+  const authHydrated       = useAuthStore((s) => s.isHydrated);
+  const onboardingHydrated = useOnboardingStore((s) => s.isHydrated);
+  const ready = settingsHydrated && appHydrated && authHydrated && onboardingHydrated;
 
   // Current context lives in refs so the AppState listener (registered once)
   // always reads fresh values without re-running the lifecycle effect.
@@ -91,7 +97,10 @@ export function useSessionLifecycle(): void {
       const now = Date.now();
       if (reason !== 'new_session' && now - lastForegroundAt.current < FOREGROUND_DEDUPE_MS) return;
       lastForegroundAt.current = now;
-      track('app_session_start', { metadata: { ...ctx(), reason } });
+      void trackSessionStart(
+        { ...ctx(), reason },
+        useAuthStore.getState().session ? 'user' : 'guest',
+      );
     }
 
     function startPing() {

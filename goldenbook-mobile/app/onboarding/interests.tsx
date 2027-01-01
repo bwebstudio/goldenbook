@@ -36,6 +36,7 @@ export default function InterestsScreen() {
   const router        = useRouter();
   const t             = useTranslation();
   const setInterests  = useOnboardingStore((s) => s.setInterests);
+  const completeOnboarding = useOnboardingStore((s) => s.completeOnboarding);
 
   const [selected, setSelected] = useState<string[]>([]);
 
@@ -53,6 +54,12 @@ export default function InterestsScreen() {
     if (!canContinue) return;
     setInterests(selected);
     router.push('/onboarding/style');
+  };
+
+  // Both questions can be answered later in Preferences.
+  const handleSkip = () => {
+    completeOnboarding([], null);
+    router.replace('/(tabs)' as any);
   };
 
   return (
@@ -119,6 +126,10 @@ export default function InterestsScreen() {
           activeOpacity={0.82}
         >
           <Text style={styles.btnText}>{t.onboarding.continue}</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={handleSkip} activeOpacity={0.7} style={styles.skip} accessibilityRole="button">
+          <Text style={styles.skipText}>{t.onboarding.skip}</Text>
         </TouchableOpacity>
 
         {/* ── Step indicator ──────────────────────────────────────────── */}
@@ -265,6 +276,17 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: NAVY,
     letterSpacing: 0.3,
+  },
+
+  skip: {
+    alignItems: 'center',
+    paddingVertical: 14,
+    marginTop: 6,
+  },
+  skipText: {
+    fontFamily: 'Inter_500Medium',
+    fontSize: 13,
+    color: 'rgba(253,253,251,0.70)',
   },
 
   // Step dots

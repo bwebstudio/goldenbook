@@ -5,3 +5,4 @@ export { FeaturedCategoryCard } from './FeaturedCategoryCard';
 export { CategoryPlaceCard } from './CategoryPlaceCard';
 export { CategoryPlaceGrid } from './CategoryPlaceGrid';
 export { EmptyCategoryState } from './EmptyCategoryState';
+export { QuickFilters } from './QuickFilters';

@@ -7,6 +7,7 @@ import {
   getCategoryPlaces,
   getSubcategoryBySlug,
   getSubcategoryPlaces,
+  isClosureDayIn,
 } from './categories.query'
 import { toCategoryDetailDTO } from './categories.dto'
 import { normalizeLocale } from '../../shared/i18n/locale'
@@ -30,7 +31,7 @@ export async function categoriesRoutes(app: FastifyInstance) {
         getCategorySubcategories(category.id, locale),
         getCategoryPlaces(category.id, city, locale, 50, slug),
       ])
-      return reply.send(toCategoryDetailDTO(category, subcategories, places))
+      return reply.send(toCategoryDetailDTO(category, subcategories, places, isClosureDayIn(city)))
     }
 
     // Fall back to subcategory (e.g. chip navigation from place detail)
@@ -38,6 +39,6 @@ export async function categoriesRoutes(app: FastifyInstance) {
     if (!subcategory) throw new NotFoundError('Category')
 
     const places = await getSubcategoryPlaces(subcategory.id, city, locale)
-    return reply.send(toCategoryDetailDTO(subcategory, [], places))
+    return reply.send(toCategoryDetailDTO(subcategory, [], places, isClosureDayIn(city)))
   })
 }

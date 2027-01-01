@@ -1,3 +1,4 @@
+import { openNow } from './categories.query'
 import type { CategoryHeaderRow, SubcategoryRow, CategoryPlaceRow } from './categories.query'
 
 interface MediaAssetDTO { bucket: string | null; path: string | null }
@@ -14,6 +15,11 @@ export interface CategoryPlaceDTO {
   summary: string | null
   heroImage: MediaAssetDTO
   cityName: string
+  subcategory: string | null
+  latitude: number | null
+  longitude: number | null
+  /** At the time of the response. null = unknown. */
+  openNow: boolean | null
 }
 
 export interface CategoryDetailDTO {
@@ -29,6 +35,7 @@ export function toCategoryDetailDTO(
   header: CategoryHeaderRow,
   subcategories: SubcategoryRow[],
   places: CategoryPlaceRow[],
+  closureDay: boolean,
 ): CategoryDetailDTO {
   return {
     slug:        header.slug,
@@ -48,6 +55,10 @@ export function toCategoryDetailDTO(
       summary:   p.summary,
       heroImage: { bucket: p.hero_bucket, path: p.hero_path },
       cityName:  p.city_name,
+      subcategory: p.subcategory,
+      latitude:  p.latitude == null ? null : Number(p.latitude),
+      longitude: p.longitude == null ? null : Number(p.longitude),
+      openNow:   openNow(p, closureDay),
     })),
   }
 }

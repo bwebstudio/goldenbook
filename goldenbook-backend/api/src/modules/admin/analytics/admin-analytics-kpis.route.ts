@@ -2,6 +2,7 @@
 // place-open attribution, and the catalogue counts for the dashboard home.
 //
 // GET /api/v1/admin/analytics/retention?audience=all|core
+// GET /api/v1/admin/analytics/guests?period=7|30|90&audience=all|core
 // GET /api/v1/admin/analytics/push?period=7|30|90&audience=all|core
 // GET /api/v1/admin/analytics/attribution?period=7|30|90&audience=all|core
 // GET /api/v1/admin/analytics/place-counts
@@ -87,6 +88,53 @@ export async function adminAnalyticsKpisRoutes(app: FastifyInstance) {
         d1to7: Number(r.d1to7),
         d8to30: Number(r.d8to30),
       })), today),
+    })
+  })
+
+  // ── GET /admin/analytics/guests ─────────────────────────────────────────
+  // People using app 1.3.0+ without an account. There is no id to follow:
+  // the app itself says, on app_session_start, how many days it has been
+  // installed (installDay) and whether this is its first open of the day, so
+  // counting first opens counts installs. Updates from 1.2.0 send no
+  // installDay and are not new installs.
+  app.get('/admin/analytics/guests', { preHandler: [authenticateDashboardUser] }, async (request, reply) => {
+    const { period } = periodSchema.parse(request.query)
+    const audience = parseAudience(request.query)
+    const d = parseInt(period, 10)
+    const { rows } = await db.query<Record<string, string>>(`
+      WITH ${internalTrafficCtes(SINCE, audience)},
+      starts AS (
+        SELECT ae.session_id, ae.created_at, ae.metadata->>'account' AS account,
+               ae.metadata->>'reason' AS reason,
+               ae.metadata->>'installDay' AS install_day,
+               ae.metadata->>'firstOpenToday' = 'true' AS first_today
+          FROM analytics_events ae
+         WHERE ae.event_name = 'app_session_start'
+           AND ae.created_at >= ${SINCE}
+           AND ae.metadata ? 'account'
+           AND ${isRealEvent('ae')}
+      ),
+      guest_sessions AS (SELECT DISTINCT session_id FROM starts WHERE account = 'guest')
+      SELECT
+        (SELECT COUNT(*) FROM guest_sessions)::text AS sessions,
+        (SELECT COUNT(*) FROM guest_sessions g WHERE EXISTS (
+           SELECT 1 FROM analytics_events e
+            WHERE e.session_id = g.session_id AND e.event_name = 'place_open'))::text AS opened_place,
+        (SELECT COUNT(*) FROM starts WHERE install_day = '0' AND first_today)::text AS installs,
+        (SELECT COUNT(*) FROM starts WHERE install_day = '0' AND first_today
+            AND created_at < now() - interval '2 days')::text AS installs_d1,
+        (SELECT COUNT(*) FROM starts WHERE install_day = '1' AND first_today)::text AS returned_d1,
+        (SELECT COUNT(*) FROM starts WHERE reason = 'sign_in' AND account = 'user')::text AS signed_in
+    `, [d])
+    const n = (k: string) => Number(rows[0]?.[k] ?? 0)
+    return reply.send({
+      period: d,
+      sessions: n('sessions'),
+      sessionsWithPlaceOpen: n('opened_place'),
+      newInstalls: n('installs'),
+      returnedNextDayPct: n('installs_d1') > 0
+        ? Math.min(100, Math.round((n('returned_d1') / n('installs_d1')) * 1000) / 10) : null,
+      signedInFromGuest: n('signed_in'),
     })
   })
 

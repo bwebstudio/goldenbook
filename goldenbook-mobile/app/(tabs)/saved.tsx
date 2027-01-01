@@ -73,7 +73,7 @@ export default function SavedScreen() {
     if (tabParam === 'routes') setActiveTab('routes');
   }, [tabParam]);
 
-  const { data, isLoading, isError, refetch } = useSaved();
+  const { data, isLoading, isError, refetch, isGuest } = useSaved();
 
   const savedPlaces = data?.savedPlaces ?? [];
   const savedRoutes = data?.savedRoutes ?? [];
@@ -109,6 +109,19 @@ export default function SavedScreen() {
       </View>
 
       <View style={styles.divider} />
+
+      {/* ── Without an account the list only lives on this phone ── */}
+      {isGuest && savedPlaces.length + savedRoutes.length > 0 && (
+        <TouchableOpacity
+          onPress={() => router.push('/auth')}
+          activeOpacity={0.8}
+          style={styles.guestBanner}
+          accessibilityRole="button"
+        >
+          <Text style={styles.guestText}>{t.saved.guestNote}</Text>
+          <Text style={styles.guestCta}>{t.saved.guestCta}</Text>
+        </TouchableOpacity>
+      )}
 
       {/* ── Content ── */}
       {isLoading ? (
@@ -206,6 +219,26 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: `${colors.navy.DEFAULT}07`,
     marginTop: spacing.base,
+  },
+
+  guestBanner: {
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.base,
+    padding: spacing.base,
+    borderRadius: radius.lg,
+    backgroundColor: `${colors.primary}1F`,
+    gap: spacing.xs,
+  },
+  guestText: {
+    fontFamily: typography.sans,
+    fontSize: typography.bodySmall,
+    color: colors.navy.DEFAULT,
+  },
+  guestCta: {
+    fontFamily: typography.sansSemibold,
+    fontSize: typography.bodySmall,
+    color: colors.navy.DEFAULT,
+    textDecorationLine: 'underline',
   },
 
   center: {

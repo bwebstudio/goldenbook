@@ -32,8 +32,9 @@ export const PUSH_SUPPORTED: boolean =
 /** Token vivo en memoria, para el acuse de apertura. */
 let currentToken: string | null = null;
 
-export function getPushToken(): string | null {
-  return currentToken;
+/** This device's token, fetched if this launch has not needed it yet. */
+export async function getPushToken(): Promise<string | null> {
+  return currentToken ?? (await obtainToken());
 }
 
 async function obtainToken(): Promise<string | null> {
@@ -112,6 +113,17 @@ export async function disablePush(): Promise<void> {
   } catch {}
 }
 
+/** Al cerrar sesión: el aparato deja de recibir, la preferencia no cambia. */
+export async function unregisterPush(): Promise<void> {
+  const token = currentToken;
+  if (!token) return;
+  currentToken = null;
+  try {
+    // Sin red, cerrar sesión no puede quedarse esperando los 20 s normales.
+    await apiClient.delete('/me/push/register', { data: { token }, timeout: 3000 });
+  } catch {}
+}
+
 /** True si el sistema tiene concedido el permiso de notificaciones. */
 export async function hasPushPermission(): Promise<boolean> {
   const perms = await Notifications.getPermissionsAsync();
@@ -127,6 +139,8 @@ export function usePushRegistration() {
   // Refresco silencioso: solo si ya hay permiso y sesión, y el usuario no
   // apagó el ritual desde la app. Nunca pide nada.
   useEffect(() => {
+    // Al cerrar sesión se dio de baja: la próxima cuenta se registra de nuevo.
+    if (!isAuthenticated) registered.current = false;
     if (!PUSH_SUPPORTED || !isAuthenticated || !settingsHydrated || pushOptIn === false || registered.current) return;
     let cancelled = false;
 

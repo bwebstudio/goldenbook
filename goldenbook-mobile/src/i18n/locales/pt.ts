@@ -31,6 +31,9 @@ export const pt: Translations = {
   },
 
   profile: {
+    guestTitle: 'Estás sem conta',
+    guestBody: 'Entra para teres os teus guardados em qualquer telemóvel e receberes o plano do fim de tarde.',
+    guestCta: 'Entrar ou criar conta',
     title: 'Conta',
     myAccount: 'A Minha Conta',
     information: 'Informações',
@@ -62,6 +65,8 @@ export const pt: Translations = {
   },
 
   saved: {
+    guestNote: 'Só estão guardados neste telemóvel.',
+    guestCta: 'Entra para não os perderes',
     title: 'Guardados',
     places: 'Lugares',
     routes: 'Rotas',
@@ -272,6 +277,13 @@ export const pt: Translations = {
   },
 
   category: {
+    openNow: 'Aberto agora',
+    nearMe: 'Perto de mim',
+    noneOpen: 'Nenhum destes lugares está aberto agora.',
+    locationOffTitle: 'Localização desativada',
+    locationOffBody: 'Para veres o que tens por perto, permite a localização nas Definições.',
+    locationFailed: 'Não conseguimos encontrar a tua localização. Tenta de novo daqui a pouco.',
+    openSettings: 'Abrir Definições',
     featured: 'Destaque',
     allIn: 'Tudo em',
     viewOnMap: 'Ver no mapa',
@@ -288,6 +300,7 @@ export const pt: Translations = {
   },
 
   onboarding: {
+    skip: 'Agora não',
     interestsHeading: 'O que gostarias\nde descobrir?',
     interestsSubheading: 'Escolhe pelo menos 2, até 5.',
     interestFineDining: 'Alta gastronomia',
@@ -367,6 +380,7 @@ export const pt: Translations = {
 
   // ─── Autenticação ────────────────────────────────────────────────────────
   auth: {
+    alreadyHaveAccount: 'Já tens conta? Entra',
     // ── Ecrã de entrada ──────────────────────────────────────────────────
     entryHeadline: 'Descobre o melhor\nde Portugal.',
     entrySubheadline: 'Restaurantes, hotéis e experiências\nselecionados com cuidado por todo o país.',

@@ -37,8 +37,10 @@ import type { SavedResponse } from '@/types/api';
 //   • Every op is stamped with the id of the user who tapped. flush() only
 //     replays ops owned by the user signed in right now (so they always go
 //     out with that user's token) and drops everything else, including ops
-//     persisted by older builds that had no owner. signOut also clears the
-//     queue outright (see authStore).
+//     persisted by older builds that had no owner. signOut also clears them
+//     (see authStore).
+//   • Ops made without an account belong to GUEST_OWNER and are never sent
+//     until someone signs in, when they become that account's.
 
 export type SaveKind =
   | 'savePlace'
@@ -93,7 +95,9 @@ interface MutationQueueState {
     snapshot?: QueuedSavedSnapshot,
   ) => void;
   flush: () => Promise<void>;
-  /** Drops every queued op. Called on sign-out. */
+  /** Drops every account's queued ops, keeping a guest's saves. Called on
+   *  sign-out, which also fires when a sign-in with an unverified email is
+   *  rejected: that must not cost the guest their list. */
   clear: () => void;
   _setHydrated: () => void;
 }
@@ -111,6 +115,13 @@ export function currentUserId(): string | null {
     return null;
   }
 }
+
+/**
+ * Owner of saves made without an account. They stay on the device: the queue
+ * itself is the guest's saved list (see useSaved), and the first flush after
+ * signing in hands them over to the account.
+ */
+export const GUEST_OWNER = 'guest';
 
 /** Ops that belong to `userId`. Anything else must never be applied or sent. */
 export function queueForUser(queue: QueuedMutation[], userId: string | null): QueuedMutation[] {
@@ -170,9 +181,7 @@ export const useMutationQueueStore = create<MutationQueueState>()(
       isHydrated: false,
 
       enqueueSave: (kind, resourceId, snapshot) => {
-        const userId = currentUserId();
-        // Without a signed-in user there is no one to replay this for.
-        if (!userId) return;
+        const userId = currentUserId() ?? GUEST_OWNER;
         const existing = get().queue;
         // Look for an op on the same resource (and same user) that we should
         // collapse with.
@@ -221,6 +230,14 @@ export const useMutationQueueStore = create<MutationQueueState>()(
         // Signed out: nothing can be sent safely. signOut clears the queue,
         // so this only holds ops until the auth state settles.
         if (!owner) return;
+        // Saved before signing in: they are this person's now.
+        if (get().queue.some((q) => q.userId === GUEST_OWNER)) {
+          set({
+            queue: get().queue.map((q) =>
+              q.userId === GUEST_OWNER ? { ...q, userId: owner } : q,
+            ),
+          });
+        }
         // Ops from any other account (or from builds that didn't record an
         // owner) are dropped, never replayed with this user's token.
         if (get().queue.some((q) => q.userId !== owner)) {
@@ -272,7 +289,7 @@ export const useMutationQueueStore = create<MutationQueueState>()(
         }
       },
 
-      clear: () => set({ queue: [] }),
+      clear: () => set({ queue: get().queue.filter((q) => q.userId === GUEST_OWNER) }),
 
       _setHydrated: () => set({ isHydrated: true }),
     }),

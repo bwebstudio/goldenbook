@@ -46,7 +46,12 @@ export interface CategoryPlaceDTO {
   summary: string | null;
   heroImage: MediaAsset;
   cityName: string;
-  subcategory?: string;
+  // Absent in lists cached by app 1.2.0.
+  subcategory?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  /** When the response was made. null = we do not know. */
+  openNow?: boolean | null;
 }
 
 export interface SubcategoryDTO {

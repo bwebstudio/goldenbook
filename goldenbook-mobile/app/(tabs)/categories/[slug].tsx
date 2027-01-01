@@ -1,8 +1,10 @@
+import { useMemo } from 'react';
 import { View, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useCategory } from '@/features/categories/hooks/useCategory';
+import { useCategoryFilters } from '@/features/categories/hooks/useCategoryFilters';
 import { useTranslation } from '@/i18n';
 import { useNetworkStore, selectIsOffline } from '@/store/networkStore';
 import { CachedDataHint } from '@/components/CachedDataHint';
@@ -13,14 +15,20 @@ import {
   FeaturedCategoryCard,
   CategoryPlaceGrid,
   EmptyCategoryState,
+  QuickFilters,
 } from '@/features/categories/components';
 
 export default function CategoryScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const router = useRouter();
   const t = useTranslation();
-  const { data, isLoading, isError, refetch } = useCategory(slug ?? '');
+  const { data, dataUpdatedAt, isLoading, isError, refetch } = useCategory(slug ?? '');
   const isOffline = useNetworkStore(selectIsOffline);
+  const items = useMemo(
+    () => Array.from(new Map((data?.items ?? []).map((p) => [p.id, p])).values()),
+    [data],
+  );
+  const filters = useCategoryFilters(items, { updatedAt: dataUpdatedAt, isOffline, refetch });
 
   if (isLoading) {
     return (
@@ -67,9 +75,8 @@ export default function CategoryScreen() {
     );
   }
 
-  const items = Array.from(new Map(data.items.map(p => [p.id, p])).values());
-  const featuredPlace = items[0] ?? null;
-  const rest = items.filter(p => p.id !== featuredPlace?.id);
+  const featuredPlace = filters.isFiltering ? null : items[0] ?? null;
+  const rest = filters.places.filter((p) => p.id !== featuredPlace?.id);
   const hasItems = items.length > 0;
 
   const filteredSubcategories = data.subcategories.filter((sub) =>
@@ -106,6 +113,8 @@ export default function CategoryScreen() {
                 <SubcategoryChips subcategories={filteredSubcategories} />
               </View>
             )}
+
+            {hasItems && <QuickFilters filters={filters} />}
 
             {!hasItems ? (
               <EmptyCategoryState categoryName={data.name} />

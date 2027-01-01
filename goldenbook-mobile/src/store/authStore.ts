@@ -6,7 +6,8 @@ import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '@/auth/supabaseClient';
 import { useAppStore } from '@/store/appStore';
 import { useSettingsStore } from '@/store/settingsStore';
-import { sessionStart, track } from '@/analytics/track';
+import { sessionStart } from '@/analytics/track';
+import { trackSessionStart } from '@/analytics/sessionStartEvent';
 import { api } from '@/api/endpoints';
 import { queryClient } from '@/lib/queryClient';
 import { queryPersister } from '@/lib/persister';
@@ -58,7 +59,7 @@ function identifyCurrentSession(userId: string) {
       'ios' | 'android' | 'web',
   };
   sessionStart(ctx);
-  track('app_session_start', { metadata: ctx });
+  void trackSessionStart({ ...ctx, reason: 'sign_in' }, 'user');
 }
 
 // ─── User-scoped local data ────────────────────────────────────────────────
@@ -75,7 +76,12 @@ async function clearUserScopedData(): Promise<void> {
     await queryClient.cancelQueries();
   } catch {}
   try {
-    queryClient.clear();
+    // The tabs stay on screen after signing out, so the feeds they show are
+    // refetched instead of being pulled from under them.
+    queryClient.getMutationCache().clear();
+    queryClient.removeQueries({ queryKey: ['saved'] });
+    queryClient.removeQueries({ type: 'inactive' });
+    void queryClient.resetQueries({ type: 'active' });
   } catch {}
   try {
     useMutationQueueStore.getState().clear();
@@ -344,6 +350,13 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   signOut: async () => {
+    // While the token is still valid: a signed-out phone must stop getting
+    // this account's notifications. Lazy require, push imports this store.
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      const { unregisterPush } = require('@/features/push') as typeof import('@/features/push');
+      await unregisterPush();
+    } catch {}
     try {
       await supabase.auth.signOut();
     } catch (err) {
@@ -352,7 +365,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     // Local state is updated by the SIGNED_OUT onAuthStateChange event, but
     // we also clear synchronously here so any code reading the store on the
     // very next tick sees a logged-out state.
-    useAppStore.getState().resetLocalitySelection();
+    // The city stays: the person keeps using the app as a guest.
     set({ session: null, user: null });
     // Wipe the previous user's cached data (in memory and on disk) and the
     // offline save queue, even if the SIGNED_OUT event never arrives (e.g.

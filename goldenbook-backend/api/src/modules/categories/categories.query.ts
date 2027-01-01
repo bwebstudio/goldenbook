@@ -1,4 +1,6 @@
 import { db } from '../../db/postgres'
+import { cityTimezone, localNowSql, placeOpenSql } from '../../shared/opening-hours'
+import { isMajorClosureDay, isSafeOnClosureDay } from '../../shared/holidays'
 
 // ─── Category header ──────────────────────────────────────────────────────────
 
@@ -76,7 +78,7 @@ export async function getSubcategoryPlaces(
 ): Promise<CategoryPlaceRow[]> {
   const { rows } = await db.query<CategoryPlaceRow>(
     `
-    SELECT id, slug, name, summary, hero_bucket, hero_path, city_name
+    SELECT id, slug, name, summary, hero_bucket, hero_path, city_name, ${filterColumnsSql(citySlug)}
     FROM (
       SELECT DISTINCT ON (p.id)
         p.id,
@@ -172,6 +174,46 @@ export interface CategoryPlaceRow {
   hero_bucket: string | null
   hero_path: string | null
   city_name: string
+  latitude: string | null
+  longitude: string | null
+  place_type: string
+  category_slugs: string[]
+  /** Slug under the place's primary category. */
+  subcategory: string | null
+  has_hours: boolean
+  open_by_hours: boolean
+}
+
+/** What the app's quick filters need, as columns of the outer query. */
+function filterColumnsSql(citySlug: string): string {
+  const now = localNowSql(cityTimezone(citySlug))
+  return `
+      (SELECT pl.latitude   FROM places pl WHERE pl.id = uniq.id) AS latitude,
+      (SELECT pl.longitude  FROM places pl WHERE pl.id = uniq.id) AS longitude,
+      (SELECT pl.place_type FROM places pl WHERE pl.id = uniq.id) AS place_type,
+      ARRAY(SELECT c.slug FROM place_categories x JOIN categories c ON c.id = x.category_id
+             WHERE x.place_id = uniq.id) AS category_slugs,
+      (SELECT s.slug FROM place_categories x JOIN subcategories s ON s.id = x.subcategory_id
+        WHERE x.place_id = uniq.id
+        ORDER BY x.is_primary DESC NULLS LAST, x.sort_order ASC LIMIT 1) AS subcategory,
+      EXISTS (SELECT 1 FROM opening_hours oh WHERE oh.place_id = uniq.id) AS has_hours,
+      ${placeOpenSql('uniq.id', now)} AS open_by_hours`
+}
+
+/**
+ * Open right now, or null when we cannot say: no hours on file, or a national
+ * closure day, when the weekly hours are wrong for most places.
+ */
+export function openNow(
+  p: Pick<CategoryPlaceRow, 'has_hours' | 'open_by_hours' | 'place_type' | 'category_slugs'>,
+  closureDay: boolean,
+): boolean | null {
+  if (!p.has_hours || (closureDay && !isSafeOnClosureDay(p))) return null
+  return p.open_by_hours
+}
+
+export function isClosureDayIn(citySlug: string): boolean {
+  return isMajorClosureDay(cityTimezone(citySlug))
 }
 
 export async function getCategoryPlaces(
@@ -199,7 +241,7 @@ export async function getCategoryPlaces(
 
   const { rows } = await db.query<CategoryPlaceRow>(
     `
-    SELECT id, slug, name, summary, hero_bucket, hero_path, city_name
+    SELECT id, slug, name, summary, hero_bucket, hero_path, city_name, ${filterColumnsSql(citySlug)}
     FROM (
       SELECT DISTINCT ON (p.id)
         p.id,

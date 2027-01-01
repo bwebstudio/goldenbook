@@ -31,6 +31,9 @@ export const es: Translations = {
   },
 
   profile: {
+    guestTitle: 'Estás sin cuenta',
+    guestBody: 'Inicia sesión para tener tus guardados en cualquier móvil y recibir el plan de la tarde.',
+    guestCta: 'Iniciar sesión o crear cuenta',
     title: 'Cuenta',
     myAccount: 'Mi Cuenta',
     information: 'Información',
@@ -62,6 +65,8 @@ export const es: Translations = {
   },
 
   saved: {
+    guestNote: 'Solo están guardados en este móvil.',
+    guestCta: 'Inicia sesión para no perderlos',
     title: 'Guardados',
     places: 'Lugares',
     routes: 'Rutas',
@@ -271,6 +276,13 @@ export const es: Translations = {
   },
 
   category: {
+    openNow: 'Abierto ahora',
+    nearMe: 'Cerca de mí',
+    noneOpen: 'Ninguno de estos lugares está abierto ahora.',
+    locationOffTitle: 'Ubicación desactivada',
+    locationOffBody: 'Para ver lo que tienes cerca, permite la ubicación en Ajustes.',
+    locationFailed: 'No hemos podido encontrar tu ubicación. Prueba otra vez en un momento.',
+    openSettings: 'Abrir Ajustes',
     featured: 'Destacado',
     allIn: 'Todo en',
     viewOnMap: 'Ver en el mapa',
@@ -287,6 +299,7 @@ export const es: Translations = {
   },
 
   onboarding: {
+    skip: 'Ahora no',
     interestsHeading: '¿Qué te gustaría\ndescubrir?',
     interestsSubheading: 'Elige al menos 2, hasta 5.',
     interestFineDining: 'Alta gastronomía',
@@ -366,6 +379,7 @@ export const es: Translations = {
 
   // ─── Autenticación ───────────────────────────────────────────────────────
   auth: {
+    alreadyHaveAccount: '¿Ya tienes cuenta? Inicia sesión',
     // ── Pantalla de entrada ──────────────────────────────────────────────
     entryHeadline: 'Descubre lo mejor\nde Portugal.',
     entrySubheadline: 'Restaurantes, hoteles y experiencias\nseleccionados con mimo por toda Portugal.',
