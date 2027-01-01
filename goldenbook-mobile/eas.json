@@ -34,7 +34,7 @@
       "channel": "production",
       "autoIncrement": true,
       "ios": {
-        "image": "latest"
+        "image": "macos-tahoe-26.4-xcode-26.4"
       },
       "android": {
         "buildType": "app-bundle"
