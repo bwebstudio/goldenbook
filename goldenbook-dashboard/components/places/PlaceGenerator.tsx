@@ -4,6 +4,7 @@ import { useState, useCallback, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { searchGooglePlaces, previewPlaceFromGoogle, createPlace, ingestGooglePhotos, fetchAdminCategories, type PlacePreview } from "@/lib/api/places";
 import { googlePeriodsToWeek, weekHasProblems, weekToPayload } from "@/lib/utils/opening-hours";
+import { defaultTypeForCategory } from "@/lib/utils/category-check";
 import type { AdminCategoryDTO } from "@/types/api/place";
 import { ApiError } from "@/lib/api/client";
 import { useLocale } from "@/lib/i18n";
@@ -573,9 +574,13 @@ function ManualEntryForm({ onCancel }: { onCancel: () => void }) {
   // Auto-fill slug from name until the editor edits it explicitly.
   const slug = slugTouched ? manualSlug : slugify(name);
   const [citySlug, setCitySlug] = useState<string>("lisboa");
-  const [placeType, setPlaceType] = useState<string>("restaurant");
+  // Follows the category until the editor picks a type. Starting on
+  // "restaurant" left shops and palaces saved as restaurants.
+  const [typeTouched, setTypeTouched] = useState(false);
+  const [manualType, setManualType] = useState("");
   const [categorySlug, setCategorySlug] = useState<string>("");
   const [subcategorySlug, setSubcategorySlug] = useState<string>("");
+  const placeType = typeTouched ? manualType : categorySlug ? defaultTypeForCategory(categorySlug) : "other";
   const [addressLine, setAddressLine] = useState("");
   const [phone, setPhone] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
@@ -711,7 +716,7 @@ function ManualEntryForm({ onCancel }: { onCancel: () => void }) {
             </select>
           </Field>
           <Field label={isPt ? "Tipo" : "Type"} required>
-            <select value={placeType} onChange={(e) => setPlaceType(e.target.value)} className="input">
+            <select value={placeType} onChange={(e) => { setManualType(e.target.value); setTypeTouched(true); }} className="input">
               {PLACE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </Field>

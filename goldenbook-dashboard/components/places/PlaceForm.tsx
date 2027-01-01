@@ -33,6 +33,7 @@ import {
   weekToPayload,
   weeksEqual,
 } from "@/lib/utils/opening-hours";
+import { farFromCity, formatCoordinates, parseCoordinates } from "@/lib/utils/coordinates";
 import { isPlaceTypeCategoryMismatch } from "@/lib/utils/category-check";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
@@ -124,6 +125,7 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
       citySlug:         place.citySlug,
       citySlugs:        place.citySlugs?.length ? place.citySlugs : [place.citySlug],
       address:          place.address           ?? "",
+      coordinates:      formatCoordinates(place.latitude, place.longitude),
       website:          place.website           ?? "",
       phone:            place.phone             ?? "",
       email:            place.email             ?? "",
@@ -255,6 +257,9 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
         .replace("{{count}}", String(form.shortDescription.length))
         .replace("{{max}}", String(SHORT_DESCRIPTION_MAX));
     }
+    if (parseCoordinates(form.coordinates) === undefined) {
+      validationErrors.coordinates = pf.coordinatesInvalid;
+    }
     setErrors(validationErrors);
 
     if (!isFormValid(validationErrors)) {
@@ -271,6 +276,8 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
       initialPair.categorySlug !== form.categorySlug ||
       initialPair.subcategorySlug !== form.subcategorySlug;
 
+    const coordinatesChanged =
+      form.coordinates.trim() !== formatCoordinates(place?.latitude, place?.longitude);
     const hoursChanged = isEditing
       ? !weeksEqual(rowsToWeek(place.openingHours), hours)
       : !isWeekEmpty(hours);
@@ -296,6 +303,7 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
       // made it impossible to remove a website/phone/etc. once set. Sending the
       // empty string lets editors blank a field. Enum/relational fields below
       // keep `|| undefined` because the backend rejects empty strings for them.
+      const point = parseCoordinates(form.coordinates);
       const clearable = (v: string) => (isEditing ? v : v || undefined);
 
       const payload = {
@@ -308,6 +316,8 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
         citySlug:         form.citySlug || form.citySlugs[0] || '',
         citySlugs:        form.citySlugs,
         addressLine:      clearable(form.address),
+        // Sent only when edited, so a save never rewrites the pin by accident.
+        ...(coordinatesChanged ? { latitude: point?.latitude ?? null, longitude: point?.longitude ?? null } : {}),
         websiteUrl:       clearable(websiteNormalized),
         phone:            clearable(form.phone),
         email:            clearable(form.email),
@@ -425,6 +435,9 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
     }
   }
 
+  const typeNeedsReview = isPlaceTypeCategoryMismatch(form.placeType, form.categorySlug);
+  const kmFromCity = farFromCity(form.coordinates, form.citySlug || form.citySlugs[0] || "");
+
   // ── Derived dropdown options ───────────────────────────────────────────────
 
   const cityOptions     = cities.map((c) => ({ value: c.slug, label: c.name }));
@@ -448,6 +461,8 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
     { value: "activity",   label: isPt ? "Atividade" : "Activity" },
     { value: "beach",      label: isPt ? "Praia" : "Beach" },
     { value: "venue",      label: isPt ? "Espaço / Sala" : "Venue" },
+    { value: "transport",  label: isPt ? "Transporte" : "Transport" },
+    { value: "other",      label: isPt ? "Outro (não é recomendado na app)" : "Other (not recommended in the app)" },
   ];
 
   return (
@@ -657,6 +672,20 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
             onChange={(v) => setField("address", v)}
             placeholder={pf.phAddress}
           />
+          <div>
+            <InputField
+              id="coordinates"
+              label={pf.coordinates}
+              value={form.coordinates}
+              onChange={(v) => setField("coordinates", v)}
+              placeholder="41.181067, -8.654710"
+            />
+            <p className="text-xs text-muted mt-1">{pf.coordinatesHint}</p>
+            {errors.coordinates && <p className="text-xs text-red-500 mt-1">{pf.coordinatesInvalid}</p>}
+            {kmFromCity !== null && (
+              <p className="text-xs text-amber-800 mt-1">{pf.coordinatesFar.replace("{{km}}", String(kmFromCity))}</p>
+            )}
+          </div>
         </FormSection>
 
         {/* ── D. Classification ── */}
@@ -681,7 +710,9 @@ export default function PlaceForm({ place, cities = [], categories = [], userRol
               </p>
             </div>
           )}
-          {userRole === "super_admin" && (
+          {/* Editors see the type too when it contradicts the category: the
+              warning above is no use to someone who cannot act on it. */}
+          {(userRole === "super_admin" || typeNeedsReview || form.placeType !== (place?.placeType ?? form.placeType)) && (
             <SelectField
               id="placeType"
               label={isPt ? "Tipo de espaço" : "Place Type"}

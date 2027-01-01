@@ -15,6 +15,8 @@ export interface PlaceFormValues {
   /** All city slugs — for multi-city places. */
   citySlugs: string[];
   address: string;
+  /** "lat, lng", as Google Maps copies it. Empty = no pin. */
+  coordinates: string;
   website: string;
   phone: string;
   email: string;
@@ -51,6 +53,7 @@ export const EMPTY_PLACE_FORM: PlaceFormValues = {
   citySlug: "",
   citySlugs: [],
   address: "",
+  coordinates: "",
   website: "",
   phone: "",
   email: "",

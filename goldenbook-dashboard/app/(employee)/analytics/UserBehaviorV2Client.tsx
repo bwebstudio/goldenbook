@@ -123,7 +123,7 @@ export default function UserBehaviorV2Client() {
       (data.users?.kpis.mau ?? 0) > 0 ||
       (data.users?.dau.some((d) => d.dau > 0) ?? false) ||
       (data.content?.mostViewed.length ?? 0) > 0 ||
-      (data.features && (data.features.now.count + data.features.concierge.count + data.features.search.count + data.features.routes.starts) > 0) ||
+      (data.features && (data.features.now.count + (data.features.now.impressions ?? 0) + data.features.concierge.count + data.features.search.count + data.features.routes.starts) > 0) ||
       (data.search?.totals.count ?? 0) > 0
     );
   }, [data]);
@@ -478,14 +478,22 @@ function ContentBlock({ d, t: a }: { d: ContentAnalytics; t: BehaviorTxt }) {
 // ─── Features block ─────────────────────────────────────────────────────────
 
 function FeaturesBlock({ d, t: a }: { d: FeaturesAnalytics; t: BehaviorTxt }) {
-  const total = d.now.count + d.concierge.count + d.search.count + d.routes.starts;
+  const total = d.now.count + (d.now.impressions ?? 0) + d.concierge.count + d.search.count + d.routes.starts;
   if (total === 0) return null;
 
   return (
     <div className="flex flex-col gap-4">
       <h3 className="text-base font-bold text-text">{a.featuresTitle}</h3>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <FeatureTile label={a.now}       count={d.now.count}       users={d.now.uniqueUsers}       usersLabel={a.users} />
+        <Card className="!p-5">
+          <p className="text-sm text-muted">{a.now}</p>
+          <p className="text-2xl font-bold text-text mt-1">{d.now.count.toLocaleString()}</p>
+          <p className="text-xs text-muted mt-1">
+            {a.nowHint
+              .replace("{{users}}", d.now.uniqueUsers.toLocaleString())
+              .replace("{{shown}}", (d.now.impressions ?? 0).toLocaleString())}
+          </p>
+        </Card>
         <FeatureTile label={a.concierge} count={d.concierge.count} users={d.concierge.uniqueUsers} usersLabel={a.users} />
         <FeatureTile label={a.searches}  count={d.search.count}    users={d.search.uniqueUsers}    usersLabel={a.users} />
         <Card className="!p-5">

@@ -272,15 +272,21 @@ export async function adminAnalyticsV2Routes(app: FastifyInstance) {
     // Same session-fallback pattern: resolve user_id via the linked
     // user_sessions row when the event itself doesn't carry one.
     const { rows } = await db.query<{
-      now_count: string; now_users: string
+      now_count: string; now_users: string; now_shown: string
       concierge_count: string; concierge_users: string
       search_count: string; search_users: string
       route_starts: string; route_completes: string
     }>(`
       WITH ${internalTrafficCtes(SINCE, audience)}
       SELECT
-        COUNT(*) FILTER (WHERE ae.event_name='now_used')::text                                             AS now_count,
-        COUNT(DISTINCT COALESCE(ae.user_id, s.user_id)) FILTER (WHERE ae.event_name='now_used')::text      AS now_users,
+        -- "Used" means a place was opened from the card. now_used itself is
+        -- mostly impressions (plus false push opens from Android), so it only
+        -- counts as "shown". Older builds sent it with no action.
+        COUNT(*) FILTER (WHERE ae.event_name='place_open' AND ae.source='now')::text                       AS now_count,
+        COUNT(DISTINCT COALESCE(ae.user_id, s.user_id))
+          FILTER (WHERE ae.event_name='place_open' AND ae.source='now')::text                              AS now_users,
+        COUNT(*) FILTER (WHERE ae.event_name='now_used'
+                           AND COALESCE(ae.metadata->>'action', 'impression') = 'impression')::text        AS now_shown,
         COUNT(*) FILTER (WHERE ae.event_name='concierge_used')::text                                       AS concierge_count,
         COUNT(DISTINCT COALESCE(ae.user_id, s.user_id)) FILTER (WHERE ae.event_name='concierge_used')::text AS concierge_users,
         COUNT(*) FILTER (WHERE ae.event_name='search_query')::text                                         AS search_count,
@@ -290,14 +296,14 @@ export async function adminAnalyticsV2Routes(app: FastifyInstance) {
         FROM analytics_events ae
         LEFT JOIN user_sessions s ON s.session_id = ae.session_id
        WHERE ae.created_at >= ${SINCE}
-         AND ae.event_name IN ('now_used','concierge_used','search_query','route_start','route_complete')
+         AND ae.event_name IN ('now_used','place_open','concierge_used','search_query','route_start','route_complete')
          AND ${isRealEvent('ae')}
     `, [d])
 
     const r = rows[0] ?? {} as Record<string, string>
     return reply.send({
       period: d,
-      now:       { count: Number(r.now_count ?? 0),       uniqueUsers: Number(r.now_users ?? 0) },
+      now:       { count: Number(r.now_count ?? 0),       uniqueUsers: Number(r.now_users ?? 0), impressions: Number(r.now_shown ?? 0) },
       concierge: { count: Number(r.concierge_count ?? 0), uniqueUsers: Number(r.concierge_users ?? 0) },
       search:    { count: Number(r.search_count ?? 0),    uniqueUsers: Number(r.search_users ?? 0) },
       routes:    {

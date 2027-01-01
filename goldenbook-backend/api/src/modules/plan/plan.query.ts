@@ -19,7 +19,9 @@
 // can check against opening_hours.
 
 import { db } from '../../db/postgres'
-import { EXCLUDE_NON_VISITABLE_SQL } from '../shared-scoring/place-types'
+import { EXCLUDE_NON_VISITABLE_SQL, NON_VISITABLE_PLACE_TYPES } from '../shared-scoring/place-types'
+import { resolveEffectiveType } from '../shared-scoring/effective-type'
+import { isMajorClosureDay, isSafeOnClosureDay } from '../../shared/holidays'
 import { closingTimeSql, localClock, minutesUntil, placeOpenSql } from '../../shared/opening-hours'
 
 // The city's wall clock, from the tz bound as $6.
@@ -32,6 +34,7 @@ export interface PlanCandidate {
   short_description: string | null
   place_type: string
   primary_category: string | null
+  primary_subcategory: string | null
   hero_bucket: string | null
   hero_path: string | null
   latitude: number
@@ -79,8 +82,14 @@ export async function getPlanCandidates(
            FROM place_categories pc
            JOIN categories c ON c.id = pc.category_id
           WHERE pc.place_id = p.id
-          ORDER BY pc.is_primary DESC NULLS LAST
+          ORDER BY pc.is_primary DESC NULLS LAST, pc.sort_order ASC
           LIMIT 1) AS primary_category,
+        (SELECT s.slug
+           FROM place_categories pc
+           LEFT JOIN subcategories s ON s.id = pc.subcategory_id
+          WHERE pc.place_id = p.id
+          ORDER BY pc.is_primary DESC NULLS LAST, pc.sort_order ASC
+          LIMIT 1) AS primary_subcategory,
         hero.bucket AS hero_bucket,
         hero.path   AS hero_path,
         p.latitude,
@@ -127,7 +136,38 @@ export async function getPlanCandidates(
     `,
     [citySlug, locale, userLat, userLon, radiusMeters, tz],
   )
+  return suitableForPlan(rows, localClock(tz).hour, isMajorClosureDay(tz))
+}
+
+/** From this hour on, a plan is an evening out. */
+const EVENING_FROM = 17
+
+/** Shops, and boat trips or tours that are booked ahead and run by day. */
+const DAYTIME_TYPES = new Set(['shop', 'activity'])
+
+/** Services and errands: fine to list, never a stop on a walk. */
+const ERRAND_SUBCATEGORIES = new Set(['imobiliario', 'bem-estar', 'rent-a-car', 'aeroporto'])
+
+/**
+ * Drops what nobody would put in a plan, after correcting types that
+ * contradict the category: shops and boat trips in the evening (an optician
+ * was the second stop of a Lisboa plan), hotels and services at any hour, and on a national closure day
+ * everything whose weekly hours cannot be trusted.
+ */
+export function suitableForPlan<T extends Pick<PlanCandidate,
+  'place_type' | 'primary_category' | 'primary_subcategory'>>(rows: T[], hour: number, closureDay: boolean): T[] {
   return rows
+    .map((r) => ({ ...r, place_type: resolveEffectiveType(r.place_type, r.primary_category, r.primary_subcategory) }))
+    .filter((r) => {
+      if ((NON_VISITABLE_PLACE_TYPES as readonly string[]).includes(r.place_type)) return false
+      if (r.primary_subcategory && ERRAND_SUBCATEGORIES.has(r.primary_subcategory)) return false
+      // Open around the clock, so it always "fits": not a reason to go there.
+      if (r.place_type === 'hotel') return false
+      if (DAYTIME_TYPES.has(r.place_type) && (hour >= EVENING_FROM || hour < 6)) return false
+      return !closureDay || isSafeOnClosureDay({
+        place_type: r.place_type, category_slugs: r.primary_category ? [r.primary_category] : [],
+      })
+    })
 }
 
 /**

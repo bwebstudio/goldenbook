@@ -69,6 +69,20 @@ function walkMinutes(metres: number): number {
 }
 
 /**
+ * What counts as "the same kind of stop". Food is split by type: a restaurant
+ * and then a bar is an evening, two restaurants is a list.
+ */
+function varietyKey(c: PlanCandidate): string {
+  // The subcategory first: pubs and pastry shops are typed restaurant, bar or
+  // cafe depending on who added them.
+  if (c.primary_subcategory === 'cafes' || c.primary_subcategory === 'pastelarias') return 'cafe'
+  if (c.primary_subcategory === 'bares' || c.primary_subcategory === 'wine-bars') return 'bar'
+  return ['restaurant', 'bar', 'cafe'].includes(c.place_type)
+    ? c.place_type
+    : c.primary_category ?? c.place_type
+}
+
+/**
  * Ranking within the candidate pool.
  *
  * Kept separate from the NOW scoring engine on purpose. That engine answers
@@ -126,7 +140,7 @@ export function buildPlan(
       // Variety: three restaurants in a row is a list, not a plan. Falls back
       // to place_type when a place carries no category, so an uncategorised
       // row cannot slip past the rule by having nothing to compare.
-      const cat = c.primary_category ?? c.place_type
+      const cat = varietyKey(c)
       if (usedCategories.has(cat)) return false
 
       // Still open when someone walking this route would arrive.
@@ -161,7 +175,7 @@ export function buildPlan(
     })
 
     usedIds.add(best.id)
-    usedCategories.add(best.primary_category ?? best.place_type)
+    usedCategories.add(varietyKey(best))
     fromLat = best.latitude
     fromLon = best.longitude
   }

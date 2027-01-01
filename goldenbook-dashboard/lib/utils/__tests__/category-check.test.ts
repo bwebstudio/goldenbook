@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isPlaceTypeCategoryMismatch } from "../category-check";
+import { defaultTypeForCategory, isPlaceTypeCategoryMismatch } from "../category-check";
 
 describe("isPlaceTypeCategoryMismatch", () => {
   it("flags a restaurant outside gastronomy", () => {
@@ -19,5 +19,14 @@ describe("isPlaceTypeCategoryMismatch", () => {
     expect(isPlaceTypeCategoryMismatch("restaurant", "nova-categoria")).toBe(false);
     expect(isPlaceTypeCategoryMismatch("restaurant", "")).toBe(false);
     expect(isPlaceTypeCategoryMismatch(undefined, "retail")).toBe(false);
+  });
+});
+
+describe("defaultTypeForCategory", () => {
+  it("never starts from a type that contradicts the category", () => {
+    for (const slug of ["gastronomy", "alojamento", "retail", "culture", "natureza-outdoor", "experiences", "mobilidade"]) {
+      expect(isPlaceTypeCategoryMismatch(defaultTypeForCategory(slug), slug)).toBe(false);
+    }
+    expect(defaultTypeForCategory("nova-categoria")).toBe("other");
   });
 });
