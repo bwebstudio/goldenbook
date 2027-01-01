@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify'
 import { z } from 'zod'
-import { findPlaces, findPlacesElsewhere, findRoutes, findCategories } from './search.query'
+import { findPlaces, findRoutes, findCategories } from './search.query'
 import { toSearchPlaceDTO, toSearchRouteDTO, toSearchCategoryDTO, type SearchResponseDTO } from './search.dto'
 import { normalizeLocale } from '../../shared/i18n/locale'
 
@@ -15,11 +15,10 @@ export async function searchRoutes(app: FastifyInstance) {
     const { q, city, locale: rawLocale } = querySchema.parse(request.query)
     const locale = normalizeLocale(rawLocale)
 
-    const [places, routes, categories, elsewhere] = await Promise.all([
+    const [{ places, elsewhere }, routes, categories] = await Promise.all([
       findPlaces(city, locale, q),
       findRoutes(city, locale, q),
       findCategories(city, locale, q),
-      findPlacesElsewhere(city, locale, q, 5),
     ])
 
     const body: SearchResponseDTO = {

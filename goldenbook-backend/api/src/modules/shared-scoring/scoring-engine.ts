@@ -399,6 +399,12 @@ function isEligibleForTimeWindow(
     }
   }
 
+  // ── Beaches after dark ────────────────────────────────────────────────
+  // Nobody should be sent to a beach at 23:00.
+  if (pt === 'beach' && (timeOfDay === 'late_evening' || timeOfDay === 'night')) {
+    return false
+  }
+
   // ── DEEP NIGHT: only bars and hotels ──────────────────────────────────
   // After 02:00, Goldenbook only recommends:
   //   - bars (cocktail bars, wine bars, jazz bars that are genuinely open)

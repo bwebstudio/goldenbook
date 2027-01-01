@@ -4,6 +4,8 @@
 // Lightweight version of the batch context-engine script.
 
 import { db } from '../../../db/postgres'
+import { resolveEffectiveType } from '../../shared-scoring/effective-type'
+import { EXCLUDED_TAGS_BY_TYPE } from '../../shared-scoring/type-tags'
 
 // ─── Classification map ─────────────────────────────────────────────────
 
@@ -87,14 +89,6 @@ const BASE_TAGS: Record<string, string[]> = {
   landmark: ['culture', 'viewpoint', 'family'], beach: ['sunset', 'family'],
 }
 
-const EXCLUDED: Record<string, string[]> = {
-  museum: ['lunch', 'dinner', 'fine-dining', 'cocktails', 'wine', 'brunch', 'coffee'],
-  landmark: ['lunch', 'dinner', 'fine-dining', 'cocktails', 'wine', 'brunch', 'coffee'],
-  shop: ['lunch', 'dinner', 'fine-dining', 'cocktails', 'wine', 'brunch', 'late-night'],
-  beach: ['fine-dining', 'cocktails', 'rainy-day', 'rooftop', 'late-night'],
-  transport: ['lunch', 'dinner', 'fine-dining', 'cocktails', 'wine', 'brunch', 'coffee', 'romantic', 'celebration', 'terrace', 'rooftop', 'viewpoint', 'sunset', 'late-night', 'live-music', 'local-secret', 'wellness', 'family'],
-}
-
 function generateContextTags(type: string, priceTier: number | null, cuisines: string[] | null, windows: string[], googleRating: number | null, name: string, address?: string | null, description?: string | null): string[] {
   const tags = new Set(BASE_TAGS[type] ?? [])
   const isFD = ['restaurant', 'cafe', 'bar'].includes(type)
@@ -167,7 +161,7 @@ function generateContextTags(type: string, priceTier: number | null, cuisines: s
   }
 
   // ── Exclusions ────────────────────────────────────────────────────────
-  const excl = new Set(EXCLUDED[type] ?? [])
+  const excl = new Set(EXCLUDED_TAGS_BY_TYPE[type] ?? [])
   for (const t of excl) tags.delete(t)
   return [...tags].filter(t => CANONICAL_TAGS.has(t)).sort()
 }
@@ -237,9 +231,25 @@ export async function autoClassifyPlace(placeId: string): Promise<void> {
   try {
     const { rows } = await db.query<{
       place_type: string; price_tier: number | null; cuisine_types: string[] | null; google_rating: number | null; name: string; address_line: string | null; short_description: string | null
-    }>(`SELECT place_type, price_tier, cuisine_types, google_rating::float, name, address_line, short_description FROM places WHERE id = $1`, [placeId])
+      category: string | null; subcategory: string | null
+    }>(`SELECT p.place_type, p.price_tier, p.cuisine_types, p.google_rating::float, p.name, p.address_line, p.short_description,
+               pc.category, pc.subcategory
+          FROM places p
+          LEFT JOIN LATERAL (
+            SELECT c.slug AS category, s.slug AS subcategory
+              FROM place_categories x
+              JOIN categories c ON c.id = x.category_id
+              LEFT JOIN subcategories s ON s.id = x.subcategory_id
+             WHERE x.place_id = p.id
+             ORDER BY x.is_primary DESC NULLS LAST, x.sort_order ASC
+             LIMIT 1
+          ) pc ON true
+         WHERE p.id = $1`, [placeId])
     if (!rows[0]) return
-    const { place_type, price_tier, cuisine_types, google_rating, name, address_line, short_description } = rows[0]
+    const { price_tier, cuisine_types, google_rating, name, address_line, short_description } = rows[0]
+    // When the type contradicts the editor's category, tag by the category:
+    // an antiques shop left as 'restaurant' must not be tagged lunch.
+    const place_type = resolveEffectiveType(rows[0].place_type, rows[0].category, rows[0].subcategory)
 
     // Classification
     const cls = PLACE_TYPE_CLASSIFICATION[place_type]

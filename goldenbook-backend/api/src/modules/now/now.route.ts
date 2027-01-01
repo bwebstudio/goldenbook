@@ -58,13 +58,20 @@ import { resolveSegment, getSegmentWeightOverrides, type UserSegment } from './n
 import { getNowPerformanceMetrics, getExperimentMetrics } from './now.metrics'
 import { runAutoOptimization } from './now.optimization'
 import { authenticateDashboardUser, requireSuperAdmin } from '../../shared/auth/dashboardAuth'
-import { CITY_TIMEZONES } from '../../shared/opening-hours'
+import { CITY_TIMEZONES, cityTimezone } from '../../shared/opening-hours'
+import { isMajorClosureDay, isSafeOnClosureDay } from '../../shared/holidays'
 
 // ─── Session history for refresh (anti-repetition) ───────────────────────────
 
 // ─── Business rule: exactly 3 options per time slot ─────────────────────────
 // Slots are sold commercially — exceeding 3 breaks the business model.
 const MAX_OPTIONS_PER_SLOT = 3
+
+// Candidates fetched before scoring. Larger than any city's catalogue on
+// purpose: the query orders by editorial flags and popularity, so a short
+// limit sent the same places to the scorer every time and the rest never
+// competed.
+const CANDIDATE_LIMIT = 200
 
 interface NowSession {
   shownPlaceIds: Set<string>
@@ -377,7 +384,9 @@ function buildNowDTO(
   // Extract detail fields (available on NowScoredPlace but not on UnifiedCandidate)
   const raw = place as any
   const cuisineTypes: string[] | null = raw.cuisine_types ?? null
-  const classificationSub: string | null = raw.classification_subcategory ?? null
+  // The editor's subcategory first: the automatic one is derived from the type
+  // and knows nothing finer than "restaurantes" or "lojas-locais".
+  const subcategory: string | null = raw.primary_subcategory ?? raw.classification_subcategory ?? null
   const addressLine: string | null = raw.address_line ?? null
 
   return {
@@ -390,12 +399,13 @@ function buildNowDTO(
       shortDescription: place.short_description ?? place.editorial_summary ?? null,
       category: place.place_type,
       cuisineType: cuisineTypes?.[0] ?? null,
-      subcategory: classificationSub,
+      subcategory,
       neighborhood: extractNeighborhood(addressLine),
       distance: place.distance_meters ? Math.round(place.distance_meters) : null,
       walkMinutes: walkMinutes(place.distance_meters),
       // Also read off `raw`: the unified candidate path doesn't carry it.
-      closesAt: raw.closes_at_today ?? null,
+      // On a national closure day the weekly hours are not to be trusted.
+      closesAt: isMajorClosureDay(cityTimezone(place.city_slug)) ? null : raw.closes_at_today ?? null,
       bookingUrl: place.booking_url ?? place.website_url ?? null,
       websiteUrl: place.website_url ?? null,
       phone: place.phone ?? null,
@@ -457,7 +467,18 @@ async function resolveNow(
   }
 
   // Coordinates are OPTIONAL — NOW works without them
-  let candidates = await getNowCandidates(city.slug, locale, 40, timeOfDay, lat, lon, CITY_TIMEZONES[city.slug])
+  let candidates = await getNowCandidates(city.slug, locale, CANDIDATE_LIMIT, timeOfDay, lat, lon, CITY_TIMEZONES[city.slug])
+
+  // 1 January, Easter Sunday, 1 May, 25 December: the weekly hours say "open"
+  // about places that are shut. Suggest nature, beaches and hotels instead,
+  // as long as there are some that fit this time of day. Paid placements stay.
+  if (isMajorClosureDay(cityTimezone(city.slug))) {
+    const safe = candidates.filter((c) => paidPlaceIds.has(c.id) || isSafeOnClosureDay(c))
+    const usable = rankCandidates(safe, {
+      timeOfDay, weather, paidPlaceIds, excludeIds: new Set(), weights, surface: 'now',
+    })
+    if (usable.length > 0) candidates = safe
+  }
 
   // Merge city-level cooldown into exclude set (6-hour same-place prevention)
   const cooldownIds = await getCooldownPlaceIds(city.slug)
@@ -492,7 +513,7 @@ async function resolveNow(
   let fellBack = false
   if (ranked.length === 0) {
     const emergencyCandidates = await getNowCandidates(
-      city.slug, locale, 40, timeOfDay, lat, lon, CITY_TIMEZONES[city.slug],
+      city.slug, locale, CANDIDATE_LIMIT, timeOfDay, lat, lon, CITY_TIMEZONES[city.slug],
       true,
     )
     if (emergencyCandidates.length > 0) {
@@ -542,7 +563,7 @@ async function scorePlaceById(
     console.warn('[NOW/refresh] Failed to load paid placements', { err, city: city.slug })
   }
 
-  const candidates = await getNowCandidates(city.slug, locale, 40, timeOfDay, lat, lon, CITY_TIMEZONES[city.slug])
+  const candidates = await getNowCandidates(city.slug, locale, CANDIDATE_LIMIT, timeOfDay, lat, lon, CITY_TIMEZONES[city.slug])
   const target = candidates.find((c) => c.id === placeId)
   if (!target) return null
 
