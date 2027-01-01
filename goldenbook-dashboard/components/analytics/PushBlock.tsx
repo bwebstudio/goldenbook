@@ -39,8 +39,8 @@ export default function PushBlock({ d, t }: { d: PushAnalytics; t: Txt }) {
               hint={`${d.devices.inBackoff} ${t.inBackoff} · ${d.devices.inactive} ${t.turnedOff}`}
             />
             <KpiCard label={t.sent} value={d.totals.sent.toLocaleString()} />
-            <KpiCard label={t.opened} value={d.totals.opened.toLocaleString()} />
-            <KpiCard label={t.openRate} value={formatPct(d.totals.openRatePct, "-")} />
+            <KpiCard label={t.opened} value={d.totals.opened.toLocaleString()} hint={t.cameBack.replace("{{n}}", String(d.totals.appOpensWithin1h ?? 0))} />
+            <KpiCard label={t.openRate} value={formatPct(d.totals.openRatePct, "-")} hint={t.openedCaveat} />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

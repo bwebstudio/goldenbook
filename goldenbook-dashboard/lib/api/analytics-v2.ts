@@ -68,7 +68,8 @@ export async function fetchContentAnalytics(period: AnalyticsPeriod = "30", audi
 // ── Features ─────────────────────────────────────────────────────────────────
 export interface FeaturesAnalytics {
   period: number;
-  now:       { count: number; uniqueUsers: number };
+  /** count = places opened from the card; impressions = times it was shown. */
+  now:       { count: number; uniqueUsers: number; impressions?: number };
   concierge: { count: number; uniqueUsers: number };
   search:    { count: number; uniqueUsers: number };
   routes:    { starts: number; completes: number; completionRate: number };
@@ -129,7 +130,7 @@ export interface PushAnalytics {
     byPlatform: { platform: string | null; count: number }[];
     byCity: { city: string | null; count: number }[];
   };
-  totals: { sent: number; opened: number; openRatePct: number | null };
+  totals: { sent: number; opened: number; openRatePct: number | null; appOpensWithin1h?: number };
   daily: { date: string; sent: number; opened: number }[];
 }
 

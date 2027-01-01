@@ -42,6 +42,12 @@ const bookingModeEnum = z.enum([
 
 const reservationSourceEnum = z.enum(['manual', 'ai_suggested', 'imported'])
 
+// A box around mainland Portugal, Madeira and the Azores. A dropped minus sign
+// or a wrong Google match (one place was linked to a bar in Australia) used to
+// be saved without a word.
+const latitudeSchema  = z.number().min(30, 'Latitude outside Portugal').max(43, 'Latitude outside Portugal')
+const longitudeSchema = z.number().min(-32, 'Longitude outside Portugal').max(-6, 'Longitude outside Portugal')
+
 export const createPlaceSchema = z.object({
   name:             z.string().min(2, 'Name must be at least 2 characters'),
   slug:             z
@@ -76,8 +82,8 @@ export const createPlaceSchema = z.object({
   googleMapsUrl:    urlOrEmpty,
   googleRating:     z.number().optional(),
   googleRatingCount: z.number().int().optional(),
-  latitude:         z.number().optional(),
-  longitude:        z.number().optional(),
+  latitude:         latitudeSchema.optional(),
+  longitude:        longitudeSchema.optional(),
   priceTier:        z.number().int().min(1).max(4).optional(),
   // Booking fields
   bookingEnabled:          z.boolean().default(false),
@@ -163,6 +169,9 @@ export const updatePlaceSchema = z.object({
   insiderTip:       z.string().optional(),
   citySlug:         z.string().min(1).optional(),
   citySlugs:        z.array(z.string().min(1)).optional(),
+  /** null clears the pin. */
+  latitude:         latitudeSchema.nullable().optional(),
+  longitude:        longitudeSchema.nullable().optional(),
   addressLine:      z.string().optional(),
   websiteUrl:       urlOrEmpty,
   phone:            z.string().optional(),

@@ -667,6 +667,10 @@ const pt: TranslationKeys = {
     savedTranslationFailed: "Guardado, mas a tradução automática para {{locales}} falhou. Tente \"Regenerar a partir do português\" na secção Traduções daqui a pouco.",
     // ── Verificação de categorias ──
     noPrimaryCategoryWarning: "Este estabelecimento não tem categoria principal. Não aparece nas listas por categoria da aplicação. Escolha uma abaixo.",
+    coordinates: "Coordenadas no mapa",
+    coordinatesHint: "No Google Maps, clique com o botão direito no local e copie a primeira linha.",
+    coordinatesInvalid: "Verifique as coordenadas: latitude e longitude, em Portugal (a longitude começa com um sinal menos).",
+    coordinatesFar: "Este ponto fica a {{km}} km da cidade. Confirme que está certo.",
     categoryMismatchHint: "O tipo de espaço é \"{{type}}\" mas a categoria é \"{{category}}\". Confirme que é intencional (as etiquetas automáticas usam o tipo de espaço).",
   },
 
@@ -982,6 +986,7 @@ const pt: TranslationKeys = {
     topCategories: "Categorias principais",
     topCities: "Cidades principais",
     topBookingCtr: "Conversão em reservas",
+    nowHint: "aberturas de {{users}} pessoas · mostrado {{shown}} vezes",
     topBookingCtrSub: "Das pessoas que viram o estabelecimento, quantas clicaram para reservar (estabelecimentos com ≥ 20 visualizações)",
     now: "Now",
     concierge: "Concierge",
@@ -1016,6 +1021,8 @@ const pt: TranslationKeys = {
     sent: "Enviadas",
     opened: "Abertas",
     openRate: "Taxa de abertura",
+    cameBack: "{{n}} abriram a app na hora seguinte",
+    openedCaveat: "A app 1.2.0 não regista muitas aberturas: este valor é um mínimo.",
     byPlatform: "Por plataforma",
     byCity: "Por cidade",
     sendsChart: "Enviadas e abertas por dia",

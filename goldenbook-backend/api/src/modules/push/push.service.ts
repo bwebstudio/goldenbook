@@ -21,7 +21,7 @@
 
 import { db } from '../../db/postgres'
 import { getPlanCandidates } from '../plan/plan.query'
-import { buildPlan } from '../plan/plan.service'
+import { buildPlan, type Plan } from '../plan/plan.service'
 
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send'
 
@@ -35,12 +35,23 @@ const CITY_TIMEZONES: Record<string, string> = {
   madeira: 'Atlantic/Madeira',
 }
 
-/** Centro aproximado de cada ciudad, para armar el plan sin usuario delante. */
-const CITY_CENTRES: Record<string, { lat: number; lon: number }> = {
-  lisboa:  { lat: 38.7139, lon: -9.1394 },
-  porto:   { lat: 41.1466, lon: -8.6109 },
-  algarve: { lat: 37.0179, lon: -7.9307 },
-  madeira: { lat: 32.6484, lon: -16.9089 },
+/**
+ * Desde dónde se arma el plan, sin usuario delante. El Algarve no es una
+ * ciudad: con el centro puesto en Faro solo había 4 fichas a mano y nadie
+ * recibía nunca nada. Se prueban las zonas en orden y vale la primera que dé
+ * un plan; `area` se dice en el mensaje para que nadie crea que es al lado.
+ */
+const CITY_HUBS: Record<string, { lat: number; lon: number; area?: string }[]> = {
+  lisboa:  [{ lat: 38.7139, lon: -9.1394 }],
+  porto:   [{ lat: 41.1466, lon: -8.6109 }],
+  madeira: [{ lat: 32.6484, lon: -16.9089 }],
+  algarve: [
+    { lat: 37.0790, lon: -8.1190, area: 'Vilamoura' },
+    { lat: 37.0610, lon: -8.0300, area: 'Quinta do Lago' },
+    { lat: 37.0900, lon: -8.4300, area: 'Carvoeiro' },
+    { lat: 37.0179, lon: -7.9307, area: 'Faro' },
+    { lat: 37.1020, lon: -8.6750, area: 'Lagos' },
+  ],
 }
 
 /** Umbrales del retroceso. */
@@ -84,9 +95,9 @@ function passesBackoff(streak: number, tz: string): boolean {
 }
 
 const COPY = {
-  es: { title: 'Tu plan de esta noche', body: (n: string, c: string) => `Empieza en ${n}. ${c} paradas a un paseo.` },
-  pt: { title: 'O teu plano para hoje',  body: (n: string, c: string) => `Começa no ${n}. ${c} paragens a um passeio.` },
-  en: { title: 'Your plan for tonight',  body: (n: string, c: string) => `Starts at ${n}. ${c} stops within a walk.` },
+  es: { title: (a?: string) => `Tu plan de esta noche${a ? `: ${a}` : ''}`, body: (n: string, c: string) => `Empieza en ${n}. ${c} paradas a un paseo.` },
+  pt: { title: (a?: string) => `O teu plano para hoje${a ? `: ${a}` : ''}`, body: (n: string, c: string) => `Começa no ${n}. ${c} paragens a um passeio.` },
+  en: { title: (a?: string) => `Your plan for tonight${a ? `: ${a}` : ''}`, body: (n: string, c: string) => `Starts at ${n}. ${c} stops within a walk.` },
 } as const
 
 function copyFor(locale: string | null) {
@@ -103,16 +114,13 @@ export async function sendDailyRitual(): Promise<number> {
   for (const [citySlug, tz] of Object.entries(CITY_TIMEZONES)) {
     if (localHour(tz) !== SEND_HOUR) continue
 
-    const centre = CITY_CENTRES[citySlug]
-    if (!centre) continue
-
     // Regla 2: un solo plan por ciudad, y si no hay, nadie recibe nada.
     // Se arma desde el centro de la ciudad porque a esta hora no sabemos
     // dónde está cada persona, y pedir ubicación en segundo plano sería
     // desproporcionado para una notificación editorial.
-    const candidates = await getPlanCandidates(citySlug, 'es', centre.lat, centre.lon, 2500, tz)
-    const plan = candidates.length > 0 ? buildPlan(candidates, centre.lat, centre.lon, tz, citySlug) : null
-    if (!plan) continue
+    const found = await planForCity(citySlug, tz)
+    if (!found) continue
+    const { plan, area } = found
 
     const today = localDate(tz)
 
@@ -145,7 +153,7 @@ export async function sendDailyRitual(): Promise<number> {
       if (!lead) continue
 
       const copy = copyFor(row.locale)
-      const title = copy.title
+      const title = copy.title(area)
       const body = copy.body(lead.name, String(plan.stops.length))
 
       const ok = await pushToExpo(row.token, title, body, {
@@ -172,6 +180,16 @@ export async function sendDailyRitual(): Promise<number> {
   }
 
   return sent
+}
+
+/** El plan de la primera zona de la ciudad que dé uno, o null. */
+export async function planForCity(citySlug: string, tz: string): Promise<{ plan: Plan; area?: string } | null> {
+  for (const hub of CITY_HUBS[citySlug] ?? []) {
+    const candidates = await getPlanCandidates(citySlug, 'es', hub.lat, hub.lon, 2500, tz)
+    const plan = candidates.length > 0 ? buildPlan(candidates, hub.lat, hub.lon, tz, citySlug) : null
+    if (plan) return { plan, area: hub.area }
+  }
+  return null
 }
 
 /** Primera parada del plan que no encabezó la notificación de ayer. */

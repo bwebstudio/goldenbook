@@ -31,6 +31,8 @@ export interface AdminPlacePayload {
   insiderTip?:       string;
   citySlug?:         string;
   addressLine?:      string;
+  latitude?:         number | null;
+  longitude?:        number | null;
   websiteUrl?:       string;
   phone?:            string;
   email?:            string;
@@ -45,8 +47,6 @@ export interface AdminPlacePayload {
   googleMapsUrl?:    string;
   googleRating?:     number;
   googleRatingCount?: number;
-  latitude?:         number;
-  longitude?:        number;
   priceTier?:        number;
   // Booking fields
   bookingEnabled?:       boolean;

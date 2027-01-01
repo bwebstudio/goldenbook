@@ -99,7 +99,7 @@ export async function adminAnalyticsKpisRoutes(app: FastifyInstance) {
     const audience = parseAudience(request.query)
     const d = parseInt(period, 10)
 
-    const [devices, tokenState, daily] = await Promise.all([
+    const [devices, tokenState, daily, cameBack] = await Promise.all([
       db.query<{ platform: string | null; city: string | null; count: string }>(`
         WITH ${internalTrafficCtes(undefined, audience)}
         SELECT t.device_type AS platform, t.city_slug AS city, COUNT(*)::text AS count
@@ -136,6 +136,21 @@ export async function adminAnalyticsKpisRoutes(app: FastifyInstance) {
           LEFT JOIN per_day pd ON pd.day = g.day::date
          ORDER BY g.day
       `, [d]),
+
+      // App 1.2.0 loses the "opened" receipt when the tap starts the app cold,
+      // so also count sends followed by a session from that person in an hour.
+      db.query<{ count: string }>(`
+        WITH ${internalTrafficCtes(undefined, audience)}
+        SELECT COUNT(*)::text AS count
+          FROM push_sends s
+         WHERE s.sent_on >= current_date - $1::int
+           AND ${isNotStaff('s')}
+           AND EXISTS (
+             SELECT 1 FROM user_sessions us
+              WHERE us.user_id = s.user_id
+                AND us.started_at BETWEEN s.sent_at AND s.sent_at + interval '1 hour'
+           )
+      `, [d]),
     ])
 
     const tally = (key: 'platform' | 'city') => {
@@ -164,6 +179,7 @@ export async function adminAnalyticsKpisRoutes(app: FastifyInstance) {
       totals: {
         sent,
         opened,
+        appOpensWithin1h: Number(cameBack.rows[0]?.count ?? 0),
         openRatePct: sent > 0 ? Math.round((opened / sent) * 1000) / 10 : null,
       },
       daily: series,

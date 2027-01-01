@@ -672,6 +672,10 @@ const en = {
     savedTranslationFailed: "Saved, but the automatic translation into {{locales}} failed. Try \"Regenerate from Portuguese\" in the Translations section in a moment.",
     // ── Category checks ──
     noPrimaryCategoryWarning: "This place has no primary category. It will not appear in category lists in the app. Choose one below.",
+    coordinates: "Map coordinates",
+    coordinatesHint: "In Google Maps, right-click the place and copy the first line.",
+    coordinatesInvalid: "Check the coordinates: latitude and longitude, somewhere in Portugal (the longitude starts with a minus sign).",
+    coordinatesFar: "This point is {{km}} km from the city. Check that it is right.",
     categoryMismatchHint: "The place type is \"{{type}}\" but the category is \"{{category}}\". Check that this is intended (the automatic tags use the place type).",
   },
 
@@ -1005,6 +1009,7 @@ const en = {
     topCategories: "Top categories",
     topCities: "Top cities",
     topBookingCtr: "Booking conversion",
+    nowHint: "opens by {{users}} people · shown {{shown}} times",
     topBookingCtrSub: "Of the people who saw the place, how many clicked to book (places with ≥ 20 views)",
     now: "Now",
     concierge: "Concierge",
@@ -1041,6 +1046,8 @@ const en = {
     sent: "Sent",
     opened: "Opened",
     openRate: "Open rate",
+    cameBack: "{{n}} opened the app within an hour",
+    openedCaveat: "App 1.2.0 misses many opens, so this is a minimum.",
     byPlatform: "By platform",
     byCity: "By city",
     sendsChart: "Sent and opened per day",

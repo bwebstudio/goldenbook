@@ -34,3 +34,18 @@ export function isPlaceTypeCategoryMismatch(placeType: string | null | undefined
   if (!allowed || !KNOWN_CATEGORIES.has(categorySlug)) return false;
   return !allowed.includes(categorySlug);
 }
+
+/** Type to start from once the editor has picked a category. */
+const DEFAULT_TYPE: Record<string, string> = {
+  gastronomy: "restaurant",
+  alojamento: "hotel",
+  retail: "shop",
+  culture: "landmark",
+  "natureza-outdoor": "landmark",
+  experiences: "activity",
+  mobilidade: "transport",
+};
+
+export function defaultTypeForCategory(categorySlug: string): string {
+  return DEFAULT_TYPE[categorySlug] ?? "other";
+}

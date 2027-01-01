@@ -469,6 +469,8 @@ export async function updatePlace(
     if (input.slug         !== undefined) addField('slug',          input.slug)
     if (destinationId      !== null)      addField('destination_id', destinationId)
     if (input.addressLine  !== undefined) addField('address_line',   nullify(input.addressLine))
+    if (input.latitude     !== undefined) addField('latitude',       input.latitude)
+    if (input.longitude    !== undefined) addField('longitude',      input.longitude)
     if (input.websiteUrl   !== undefined) addField('website_url',    nullify(input.websiteUrl))
     if (input.phone        !== undefined) addField('phone',          nullify(input.phone))
     if (input.email        !== undefined) addField('email',          nullify(input.email))
